@@ -1364,6 +1364,92 @@
 				color: var(--bk-red-accent);
 			}
 
+			.slogan-card {
+				background-color: var(--bk-bg-subtle);
+				border: 1px solid var(--bk-border);
+				border-radius: var(--bk-radius-lg);
+				padding: 32px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: 22px;
+			}
+
+			.slogan-banner {
+				background: linear-gradient(135deg, #ffffff 0%, var(--bk-green-soft) 100%);
+				border: 1px solid var(--bk-border);
+				border-left: 5px solid var(--bk-green-primary);
+				border-radius: var(--bk-radius-md);
+				padding: 22px 24px;
+			}
+
+			.slogan-banner__eyebrow {
+				display: inline-block;
+				font-size: 0.76rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--bk-green-primary);
+				margin-bottom: 6px;
+			}
+
+			.slogan-banner__quote {
+				font-size: clamp(1.38rem, 2.2vw, 1.82rem);
+				font-weight: 800;
+				color: var(--bk-green-dark);
+				line-height: 1.3;
+				letter-spacing: -0.015em;
+			}
+
+			.slogan-pillars {
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+
+			.slogan-pillar {
+				display: flex;
+				align-items: flex-start;
+				gap: 14px;
+				background-color: var(--bk-bg-white);
+				border: 1px solid var(--bk-border-light);
+				border-radius: var(--bk-radius-md);
+				padding: 16px 18px;
+				transition: border-color var(--bk-transition), transform var(--bk-transition);
+			}
+
+			.slogan-pillar:hover {
+				border-color: var(--bk-green-primary);
+				transform: translateX(4px);
+			}
+
+			.slogan-pillar__badge {
+				width: 38px;
+				height: 38px;
+				border-radius: 10px;
+				background-color: var(--bk-green-soft);
+				color: var(--bk-green-primary);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				font-weight: 800;
+				font-size: 0.9rem;
+				flex-shrink: 0;
+			}
+
+			.slogan-pillar h3 {
+				font-size: 1rem;
+				font-weight: 800;
+				color: var(--bk-green-dark);
+				margin-bottom: 3px;
+			}
+
+			.slogan-pillar p {
+				font-size: 0.88rem;
+				color: var(--bk-text-muted);
+				line-height: 1.55;
+			}
+
 			.iso-card {
 				background: linear-gradient(
 					160deg,
@@ -2201,7 +2287,8 @@
 					visibility 0.65s ease;
 			}
 
-			html.bk-is-preloading .bk-preloader {
+			html.bk-is-preloading .bk-preloader,
+			.bk-preloader.is-leaving {
 				display: flex;
 			}
 
@@ -2536,7 +2623,7 @@
 				<a href="#doi-tau" class="drawer-link"
 					>Đội tàu &amp; Hình ảnh thực tế</a
 				>
-				<a href="#nang-luc" class="drawer-link">Năng lực tài chính &amp; ISO</a>
+				<a href="#nang-luc" class="drawer-link">Năng lực &amp; ISO</a>
 				<a href="#khach-hang" class="drawer-link">Khách hàng tiêu biểu</a>
 				<a
 					href="tel:02862699776"
@@ -2577,6 +2664,7 @@
 							ngày</span
 						>
 						<span class="hero-badge">ISO 9001:2015 • VICAS 067-FSMS</span>
+						<span class="hero-badge">Trung thực, tận tâm, bền vững</span>
 					</div>
 
 					<h1 class="hero-title hero-animate" style="--hero-delay: 160ms">
@@ -2661,17 +2749,9 @@
 						>
 					</div>
 					<div class="kpi-card" data-reveal="up" style="--reveal-delay: 270ms">
-						<span
-							class="kpi-value kpi-value--accent"
-							data-counter="83.84"
-							data-decimals="2"
-							data-suffix=" Tỷ"
-							>83,84 Tỷ</span
-						>
-						<span class="kpi-label">Doanh thu năm 2025</span>
-						<span class="kpi-note"
-							>Tăng trưởng liên tục 6 năm (2020 – 2025)</span
-						>
+						<span class="kpi-value kpi-value--accent">ISO 9001:2015</span>
+						<span class="kpi-label">Chuẩn quản lý chất lượng</span>
+						<span class="kpi-note">Trung thực, tận tâm, bền vững</span>
 					</div>
 				</div>
 			</div>
@@ -2916,56 +2996,16 @@
 						</p>
 					</div>
 
-					<!-- 60/40 Featured Stage + Quick Switcher (includes real Cambodia MP4 video & newly added Truck + Cambodia images) -->
+					<!-- 60/40 Featured Stage + 4 User-Uploadable Slots (1 Video & 3 Featured Images) -->
 					<div class="showcase-grid">
 						<div
-							class="showcase-stage"
+							class="showcase-stage is-empty-slot"
 							id="featuredStage"
 							data-reveal="left"
 							role="button"
 							tabindex="0"
-							aria-label="Xem phóng to hình ảnh hoặc phát video nổi bật"
-						>
-							<img
-								id="featuredImg"
-								src="images/campuchia/1797390849342_2483405159109767160_2483405159109767160_b37d57053608d78854365d321d8e6e9b.jpg"
-								alt="Video thực tế tàu Bình Khương tại tuyến Campuchia"
-							/>
-							<div class="showcase-stage__overlay">
-								<div class="showcase-stage__top">
-									<span class="media-pill" id="featuredTag"
-										>Video • Tuyến Campuchia</span
-									>
-									<span class="media-pill" id="featuredTypePill"
-										>Nhấn để phát Video MP4</span
-									>
-								</div>
-								<div class="showcase-stage__bottom">
-									<div>
-										<h3 class="showcase-stage__title" id="featuredTitle">
-											Video thực tế tàu hoạt động tại Campuchia
-										</h3>
-										<p class="showcase-stage__caption" id="featuredCaption">
-											Ghi hình thực tế tuyến vận tải thủy xuyên biên giới kết
-											nối Việt Nam – Campuchia.
-										</p>
-									</div>
-									<span
-										class="play-slot-btn"
-										title="Phát video / Xem toàn màn hình"
-									>
-										<svg
-											width="22"
-											height="22"
-											viewBox="0 0 24 24"
-											fill="currentColor"
-										>
-											<polygon points="6 4 20 12 6 20 6 4" />
-										</svg>
-									</span>
-								</div>
-							</div>
-						</div>
+							aria-label="Tải lên hoặc xem phân cảnh tiêu biểu"
+						></div>
 
 						<div
 							class="showcase-panel"
@@ -3003,94 +3043,17 @@
 
 							<div>
 								<div class="playlist-label">
-									Chọn góc nhìn thực tế (<span data-playlist-summary></span>)
+									Chọn góc nhìn thực tế (<span data-playlist-summary>1 Video &amp; 3 hình ảnh tiêu biểu</span>)
 								</div>
-								<div class="playlist-thumbs">
-									<button
-										type="button"
-										class="playlist-thumb is-active"
-										data-type="video"
-										data-video="images/campuchia/1797390849446_2483405159109767160_2483405159109767160.mp4"
-										data-src="images/campuchia/1797390849342_2483405159109767160_2483405159109767160_b37d57053608d78854365d321d8e6e9b.jpg"
-										data-tag="Video • Tuyến Campuchia"
-										data-pill="Nhấn để phát Video MP4"
-										data-title="Video thực tế tàu hoạt động tại Campuchia"
-										data-caption="Ghi hình thực tế tuyến vận tải thủy xuyên biên giới kết nối Việt Nam – Campuchia."
-									>
-										<img
-											src="images/campuchia/1797390849342_2483405159109767160_2483405159109767160_b37d57053608d78854365d321d8e6e9b.jpg"
-											alt="Video tàu Campuchia"
-											loading="lazy"
-										/>
-										<span
-											class="playlist-thumb__video-badge"
-											aria-hidden="true"
-										>
-											<span
-												><svg
-													width="11"
-													height="11"
-													viewBox="0 0 24 24"
-													fill="currentColor"
-												>
-													<polygon points="6 4 20 12 6 20 6 4" /></svg
-											></span>
-										</span>
-									</button>
-									<button
-										type="button"
-										class="playlist-thumb"
-										data-type="image"
-										data-src="images/1797391640455_2483405159109767160_2483405159109767160_3314ef4029502e21c8c521b01a995c80.jpg"
-										data-tag="Đội xe vận tải"
-										data-pill="Ảnh thực tế mới cập nhật"
-										data-title="Đội xe vận tải kết hợp đa phương thức"
-										data-caption="Phương tiện đường bộ đồng bộ hỗ trợ trung chuyển hàng hóa linh hoạt giữa cảng biển và nhà máy."
-									>
-										<img
-											src="images/1797391640455_2483405159109767160_2483405159109767160_3314ef4029502e21c8c521b01a995c80.jpg"
-											alt="Đội xe vận tải Bình Khương"
-											loading="lazy"
-										/>
-									</button>
-									<button
-										type="button"
-										class="playlist-thumb"
-										data-type="image"
-										data-src="images/campuchia/1797391988889_2483405159109767160_2483405159109767160_d994c5474e2ac809768ceb0b0f01e423.jpg"
-										data-tag="Tuyến Campuchia"
-										data-pill="Ảnh thực tế mới cập nhật"
-										data-title="Tàu hàng &amp; khai thác vận tải tại Campuchia"
-										data-caption="Mạng lưới kết nối cảng và tuyến giao thương xuyên biên giới Việt Nam – Campuchia ổn định."
-									>
-										<img
-											src="images/campuchia/1797391988889_2483405159109767160_2483405159109767160_d994c5474e2ac809768ceb0b0f01e423.jpg"
-											alt="Hoạt động vận tải tại Campuchia"
-											loading="lazy"
-										/>
-									</button>
-									<button
-										type="button"
-										class="playlist-thumb"
-										data-type="image"
-										data-src="images/1797335279592_2483405159109767160_2483405159109767160_10e88d7a36717db4e1e348117ba79742.jpg"
-										data-tag="Vận hành 24/7"
-										data-pill="Ảnh thực tế độ nét cao"
-										data-title="Khai thác liên tục ngày và đêm"
-										data-caption="Duy trì tiến độ giao nhận 24/7 đáp ứng lịch tàu và kế hoạch sản xuất của khách hàng."
-									>
-										<img
-											src="images/1797335279592_2483405159109767160_2483405159109767160_10e88d7a36717db4e1e348117ba79742.jpg"
-											alt="Vận hành ban đêm 24/7"
-											loading="lazy"
-										/>
-									</button>
-								</div>
+								<div class="playlist-thumbs" id="featuredThumbs"></div>
 							</div>
 						</div>
 					</div>
 
 					<!-- Curated Filterable Photo Gallery Grid (20 selected highlights: 6 Cambodia + 3 Trucks + 5 Fleet + 3 Port + 3 Ops247) -->
+					<!-- Interactive S3 Upload & Custom Layout Studio -->
+					<div id="galleryStudioMount" data-page="index"></div>
+
 					<div class="gallery-toolbar" data-reveal="up">
 						<div
 							class="gallery-filters"
@@ -3123,392 +3086,7 @@
 						<span class="gallery-count" id="galleryVisibleCount"></span>
 					</div>
 
-					<div class="gallery-grid" id="galleryGrid">
-						<!-- 6 Cambodia photos (including 2 newly added) -->
-						<figure
-							class="gallery-item"
-							data-category="cambodia"
-							data-reveal="zoom"
-							style="--reveal-delay: 0ms"
-						>
-							<img
-								src="images/campuchia/1797390849342_2483405159109767160_2483405159109767160_b37d57053608d78854365d321d8e6e9b.jpg"
-								alt="Tàu Bình Khương vận chuyển hàng hóa tại tuyến Campuchia"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Tuyến Campuchia</span>
-								<span class="gallery-item__title"
-									>Tàu vận tải hoạt động tại Campuchia</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="cambodia"
-							data-reveal="zoom"
-							style="--reveal-delay: 75ms"
-						>
-							<img
-								src="images/campuchia/1797390849377_2483405159109767160_2483405159109767160_32559d805657600600f8cc2a9b7351da.jpg"
-								alt="Hành trình giao thương đường thủy Việt Nam – Campuchia"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Tuyến Campuchia</span>
-								<span class="gallery-item__title"
-									>Luồng tuyến giao thương Việt Nam – Campuchia</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="cambodia"
-							data-reveal="zoom"
-							style="--reveal-delay: 150ms"
-						>
-							<img
-								src="images/campuchia/1797390849417_2483405159109767160_2483405159109767160_410b1d63ed8ae015f7618c1ff0dac328.jpg"
-								alt="Đội sà lan Bình Khương cập khu vực cảng Campuchia"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Tuyến Campuchia</span>
-								<span class="gallery-item__title"
-									>Đội sà lan giao nhận hàng tại Campuchia</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="cambodia"
-							data-reveal="zoom"
-							style="--reveal-delay: 225ms"
-						>
-							<img
-								src="images/campuchia/1797390849469_2483405159109767160_2483405159109767160_e33df758722f597caa327ab88207d658.jpg"
-								alt="Vận hành tuyến đường thủy xuyên biên giới sang Campuchia"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Tuyến Campuchia</span>
-								<span class="gallery-item__title"
-									>Kết nối cảng biển &amp; cửa khẩu Campuchia</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="cambodia"
-							data-reveal="zoom"
-							style="--reveal-delay: 0ms"
-						>
-							<img
-								src="images/campuchia/1797391980330_2483405159109767160_2483405159109767160_68feab1b5952bce2eb7e5e3b09cb3d64.jpg"
-								alt="Hoạt động giao nhận và trung chuyển hàng hóa tại Campuchia"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Tuyến Campuchia</span>
-								<span class="gallery-item__title"
-									>Hoạt động giao nhận &amp; trung chuyển tại Campuchia</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="cambodia"
-							data-reveal="zoom"
-							style="--reveal-delay: 75ms"
-						>
-							<img
-								src="images/campuchia/1797391988889_2483405159109767160_2483405159109767160_d994c5474e2ac809768ceb0b0f01e423.jpg"
-								alt="Tàu hàng và phương tiện Bình Khương khai thác tại Campuchia"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Tuyến Campuchia</span>
-								<span class="gallery-item__title"
-									>Tàu hàng &amp; phương tiện khai thác tại Campuchia</span
-								>
-							</figcaption>
-						</figure>
-
-						<!-- 3 Vehicle / Truck fleet photos (including 2 newly added) -->
-						<figure
-							class="gallery-item"
-							data-category="trucks"
-							data-reveal="zoom"
-							style="--reveal-delay: 150ms"
-						>
-							<img
-								src="images/1797331255100_2483405159109767160_2483405159109767160_fde6c6a6591d1cae9758eb5120683c65.jpg"
-								alt="Đội xe vận tải đa phương thức Công ty TNHH Bình Khương"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Đội xe vận tải</span>
-								<span class="gallery-item__title"
-									>Đội xe kết hợp vận tải đa phương thức</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="trucks"
-							data-reveal="zoom"
-							style="--reveal-delay: 225ms"
-						>
-							<img
-								src="images/1797391640455_2483405159109767160_2483405159109767160_3314ef4029502e21c8c521b01a995c80.jpg"
-								alt="Phương tiện vận tải đường bộ trung chuyển hàng hóa tại bến cảng"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Đội xe vận tải</span>
-								<span class="gallery-item__title"
-									>Phương tiện đường bộ trung chuyển tại bến cảng</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="trucks"
-							data-reveal="zoom"
-							style="--reveal-delay: 0ms"
-						>
-							<img
-								src="images/1797391710115_2483405159109767160_2483405159109767160_1e17297e09e983568a7d3df9b37b39df.jpg"
-								alt="Đội xe Bình Khương sẵn sàng giao nhận hàng hóa linh hoạt 24/7"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Đội xe vận tải</span>
-								<span class="gallery-item__title"
-									>Đội xe giao nhận linh hoạt tận kho nhà máy</span
-								>
-							</figcaption>
-						</figure>
-
-						<!-- 5 Inland barge fleet photos -->
-						<figure
-							class="gallery-item"
-							data-category="fleet"
-							data-reveal="zoom"
-							style="--reveal-delay: 75ms"
-						>
-							<img
-								src="images/1797327521962_2483405159109767160_2483405159109767160_7f05903c8dd9ff65c5ce8956129f3b2b.jpg"
-								alt="Đội sà lan Bình Khương vận chuyển trên tuyến sông"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Đội sà lan</span>
-								<span class="gallery-item__title"
-									>Hành trình vận tải tuyến nội địa</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="fleet"
-							data-reveal="zoom"
-							style="--reveal-delay: 150ms"
-						>
-							<img
-								src="images/REPLACE2.jpg"
-								alt="Tàu vận tải đường thủy kết nối cảng biển"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Đội sà lan</span>
-								<span class="gallery-item__title"
-									>Sà lan tải trọng lớn di chuyển trên luồng</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="fleet"
-							data-reveal="zoom"
-							style="--reveal-delay: 225ms"
-						>
-							<img
-								src="images/REPLACE3.jpg"
-								alt="Đội tàu vận tải trên mặt nước thoáng rộng"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Đội sà lan</span>
-								<span class="gallery-item__title"
-									>Tuyến vận chuyển liên vùng trọng điểm</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="fleet"
-							data-reveal="zoom"
-							style="--reveal-delay: 0ms"
-						>
-							<img
-								src="images/1797327522686_2483405159109767160_2483405159109767160_745f9a378e0386800cb2c12ee9982f8f.jpg"
-								alt="Tàu hàng di chuyển dọc tuyến sông xanh"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Đội sà lan</span>
-								<span class="gallery-item__title"
-									>Vận tải thủy thân thiện &amp; tiết kiệm chi phí</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="fleet"
-							data-reveal="zoom"
-							style="--reveal-delay: 75ms"
-						>
-							<img
-								src="images/1797327522731_2483405159109767160_2483405159109767160_0bca323807a49dc58d949235a3ce937f.jpg"
-								alt="Cảnh quan tuyến đường thủy kết nối cảng"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Đội sà lan</span>
-								<span class="gallery-item__title"
-									>Luồng tuyến kết nối khu sản xuất</span
-								>
-							</figcaption>
-						</figure>
-
-						<!-- 3 Port & cargo handling photos -->
-						<figure
-							class="gallery-item"
-							data-category="port"
-							data-reveal="zoom"
-							style="--reveal-delay: 150ms"
-						>
-							<img
-								src="images/REPLACE.jpg"
-								alt="Cập cảng giao nhận hàng hóa đường thủy"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Cảng biển</span>
-								<span class="gallery-item__title"
-									>Cập cầu cảng tiếp nhận hàng hóa</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="port"
-							data-reveal="zoom"
-							style="--reveal-delay: 225ms"
-						>
-							<img
-								src="images/1797335920013_2483405159109767160_2483405159109767160_8e54b6fd2cb0e25c378b17e6c134aa7f.jpg"
-								alt="Xếp dỡ hàng rời vào hầm sà lan"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Cảng biển</span>
-								<span class="gallery-item__title"
-									>Xếp dỡ hàng rời &amp; bảo quản nguyên vẹn</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="port"
-							data-reveal="zoom"
-							style="--reveal-delay: 0ms"
-						>
-							<img
-								src="images/1797335920035_2483405159109767160_2483405159109767160_a9d3d14ace3c6bcc66ce6b28111b3eaf.jpg"
-								alt="Hoạt động bốc dỡ hàng hóa quy mô lớn"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Cảng biển</span>
-								<span class="gallery-item__title"
-									>Giao nhận khối lượng lớn tại cảng</span
-								>
-							</figcaption>
-						</figure>
-
-						<!-- 3 Operations 24/7 photos -->
-						<figure
-							class="gallery-item"
-							data-category="ops247"
-							data-reveal="zoom"
-							style="--reveal-delay: 75ms"
-						>
-							<img
-								src="images/1797328351189_2483405159109767160_2483405159109767160_958cea2783c0093d26a6d8bb90565025.jpg"
-								alt="Công tác vận hành thực địa tại bến cảng"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Vận hành 24/7</span>
-								<span class="gallery-item__title"
-									>Giám sát điều hành trực tiếp hiện trường</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="ops247"
-							data-reveal="zoom"
-							style="--reveal-delay: 150ms"
-						>
-							<img
-								src="images/1797328714655_2483405159109767160_2483405159109767160_4e04f38562c576b9206eb79f02834fff.jpg"
-								alt="Tàu cập cảng làm hàng ca chiều tối"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Vận hành 24/7</span>
-								<span class="gallery-item__title"
-									>Duy trì lịch tàu liên tục ca tối</span
-								>
-							</figcaption>
-						</figure>
-
-						<figure
-							class="gallery-item"
-							data-category="ops247"
-							data-reveal="zoom"
-							style="--reveal-delay: 225ms"
-						>
-							<img
-								src="images/1797335275712_2483405159109767160_2483405159109767160_a7075e24e55f0da45d65fbf201154bd0.jpg"
-								alt="Hoạt động cảng biển và tàu xuyên đêm"
-								loading="lazy"
-							/>
-							<figcaption class="gallery-item__caption">
-								<span class="gallery-item__cat">Vận hành 24/7</span>
-								<span class="gallery-item__title"
-									>Khai thác xuyên đêm đảm bảo tiến độ</span
-								>
-							</figcaption>
-						</figure>
-					</div>
+					<div class="gallery-grid" id="galleryGrid"></div>
 
 					<!-- CTA Bar leading to full gallery & video archive page -->
 					<div class="gallery-more-bar" data-reveal="up">
@@ -3726,115 +3304,66 @@
 			</section>
 
 			<!-- ======================================================================
-         SECTION 6: FINANCIAL CAPACITY, REVENUE CHART & ISO 9001:2015
+         SECTION 6: SLOGAN, BRAND PILLARS & ISO 9001:2015
          ====================================================================== -->
 			<section class="section" id="nang-luc">
 				<div class="container">
 					<div class="section-header" data-reveal="up">
-						<span class="section-eyebrow">Năng lực doanh nghiệp</span>
+						<span class="section-eyebrow">Năng lực &amp; Giá trị cốt lõi</span>
 						<h2 class="section-title">
-							Nền tảng tài chính vững mạnh &amp; Chuẩn mực ISO
+							Trung thực, tận tâm, bền vững &amp; Chuẩn mực ISO
 						</h2>
 						<p class="section-desc">
-							Tốc độ tăng trưởng doanh thu ổn định qua từng năm là minh chứng rõ
-							nét cho niềm tin của đối tác và năng lực điều hành của Công ty
-							TNHH Bình Khương.
+							Mọi hành trình vận tải của Công ty TNHH Bình Khương đều được xây
+							dựng trên nền tảng minh bạch, quy trình điều hành 4.0 chuẩn mực và
+							cam kết đồng hành dài lâu cùng doanh nghiệp.
 						</p>
 					</div>
 
 					<div class="capacity-grid">
-						<!-- Left: Capital + Revenue Growth Bar Chart -->
-						<div class="finance-card" data-reveal="left">
-							<div class="capital-row">
-								<div class="capital-box">
-									<div class="capital-box__label">Vốn cố định</div>
-									<div class="capital-box__value">9.000.000.000 VNĐ</div>
-								</div>
-								<div class="capital-box">
-									<div class="capital-box__label">Vốn lưu động</div>
-									<div class="capital-box__value">11.000.000.000 VNĐ</div>
+						<!-- Left: Company Slogan & 3 Core Pillars -->
+						<div class="slogan-card" data-reveal="left">
+							<div class="slogan-banner">
+								<span class="slogan-banner__eyebrow">Slogan Bình Khương</span>
+								<div class="slogan-banner__quote">
+									“Trung thực, tận tâm, bền vững”
 								</div>
 							</div>
 
-							<div class="chart-box" id="revenueChartBox">
-								<div class="chart-header">
-									<h3 class="chart-title">
-										Biểu đồ tăng trưởng doanh thu (2020 – 2025)
-									</h3>
-									<span class="chart-growth-pill"
-										>Tăng trưởng +44,9% (2020 – 2025)</span
-									>
+							<div class="slogan-pillars">
+								<div class="slogan-pillar">
+									<span class="slogan-pillar__badge">01</span>
+									<div>
+										<h3>Trung thực</h3>
+										<p>
+											Minh bạch trong báo giá, hợp đồng, chứng từ vận chuyển và
+											thông tin hành trình của từng chuyến hàng.
+										</p>
+									</div>
 								</div>
 
-								<div
-									class="bar-chart"
-									role="img"
-									aria-label="Biểu đồ doanh thu từ 2020 đến 2025: 2020 đạt 57,87 tỷ, 2021 đạt 76,09 tỷ, 2022 đạt 78,19 tỷ, 2023 đạt 80,67 tỷ, 2024 đạt 82,87 tỷ và 2025 đạt 83,84 tỷ VNĐ"
-								>
-									<div class="bar-col">
-										<span class="bar-val" style="--bar-delay: 140ms"
-											>57,87 tỷ</span
-										>
-										<div
-											class="bar-fill"
-											style="height: 66%; --bar-delay: 60ms"
-										></div>
-									</div>
-									<div class="bar-col">
-										<span class="bar-val" style="--bar-delay: 220ms"
-											>76,09 tỷ</span
-										>
-										<div
-											class="bar-fill"
-											style="height: 87%; --bar-delay: 140ms"
-										></div>
-									</div>
-									<div class="bar-col">
-										<span class="bar-val" style="--bar-delay: 300ms"
-											>78,19 tỷ</span
-										>
-										<div
-											class="bar-fill"
-											style="height: 90%; --bar-delay: 220ms"
-										></div>
-									</div>
-									<div class="bar-col">
-										<span class="bar-val" style="--bar-delay: 380ms"
-											>80,67 tỷ</span
-										>
-										<div
-											class="bar-fill"
-											style="height: 92%; --bar-delay: 300ms"
-										></div>
-									</div>
-									<div class="bar-col">
-										<span class="bar-val" style="--bar-delay: 460ms"
-											>82,87 tỷ</span
-										>
-										<div
-											class="bar-fill"
-											style="height: 95%; --bar-delay: 380ms"
-										></div>
-									</div>
-									<div class="bar-col">
-										<span
-											class="bar-val"
-											style="--bar-delay: 540ms; color: var(--bk-red-accent)"
-											>83,84 tỷ</span
-										>
-										<div
-											class="bar-fill bar-fill--peak"
-											style="height: 96%; --bar-delay: 460ms"
-										></div>
+								<div class="slogan-pillar">
+									<span class="slogan-pillar__badge">02</span>
+									<div>
+										<h3>Tận tâm</h3>
+										<p>
+											Đội ngũ điều hành 4.0 và tài công lành nghề phục vụ 24/7,
+											chủ động hỗ trợ thủ tục hải quan và xử lý linh hoạt tại
+											cảng.
+										</p>
 									</div>
 								</div>
-								<div class="bar-years">
-									<span>2020</span>
-									<span>2021</span>
-									<span>2022</span>
-									<span>2023</span>
-									<span>2024</span>
-									<span class="is-latest">2025</span>
+
+								<div class="slogan-pillar">
+									<span class="slogan-pillar__badge">03</span>
+									<div>
+										<h3>Bền vững</h3>
+										<p>
+											Đầu tư đội sà lan mới 500 – 3.000 tấn và đội xe đa phương
+											thức hiện đại, hướng tới hợp tác an toàn và lâu dài cùng
+											đối tác.
+										</p>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -3863,7 +3392,7 @@
 										margin-bottom: 6px;
 									"
 								>
-									Tầm nhìn &amp; Giá trị cốt lõi
+									Tầm nhìn &amp; Năng lực vận hành
 								</h3>
 								<p style="font-size: 0.9rem; color: var(--bk-text-light)">
 									Hướng tới trở thành công ty vận tải đường thủy hàng đầu Việt
@@ -4246,8 +3775,7 @@
 							</div>
 						</a>
 						<p class="footer-desc">
-							Đơn vị chuyên vận tải đường thủy nội địa và Campuchia với hơn 14
-							năm kinh nghiệm, đạt chuẩn quản lý chất lượng ISO 9001:2015.
+							Đơn vị chuyên vận tải đường thủy, đường bộ nội địa và Campuchia với phương châm “Trung thực, tận tâm, bền vững”, đạt chuẩn ISO 9001:2015.
 						</p>
 						<span class="footer-tax">MST: 0309234250 • ISO 9001:2015</span>
 					</div>
@@ -4259,7 +3787,7 @@
 							<li><a href="#dich-vu">Dịch vụ cốt lõi</a></li>
 							<li><a href="#doi-tau">Đội tàu &amp; Đội xe</a></li>
 							<li><a href="thu-vien.html">Thư viện Ảnh &amp; Video</a></li>
-							<li><a href="#nang-luc">Năng lực &amp; Tài chính</a></li>
+							<li><a href="#nang-luc">Năng lực &amp; ISO</a></li>
 							<li><a href="#khach-hang">Khách hàng tiêu biểu</a></li>
 						</ul>
 					</div>
@@ -4640,24 +4168,7 @@
 					kpiObserver.observe(kpiGrid);
 				}
 
-				// 5. Revenue Bar Chart Rising Animation on Scroll
-				const revenueChartBox = document.getElementById("revenueChartBox");
-				if (revenueChartBox) {
-					if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-						revenueChartBox.classList.add("is-charted");
-					} else {
-						const chartObserver = new IntersectionObserver(
-							(entries, obs) => {
-								if (entries[0].isIntersecting) {
-									revenueChartBox.classList.add("is-charted");
-									obs.disconnect();
-								}
-							},
-							{ threshold: 0.3 },
-						);
-						chartObserver.observe(revenueChartBox);
-					}
-				}
+				// 5. (Slogan & ISO section uses standard scroll-reveal engine)
 
 				// 6. Active Navigation ScrollSpy
 				const navLinks = Array.from(
@@ -4706,70 +4217,7 @@
 					});
 				});
 
-				// 8. Featured Stage Playlist Switcher (with smooth crossfade)
-				const featuredStage = document.getElementById("featuredStage");
-				const featuredImg = document.getElementById("featuredImg");
-				const featuredTag = document.getElementById("featuredTag");
-				const featuredTypePill = document.getElementById("featuredTypePill");
-				const featuredTitle = document.getElementById("featuredTitle");
-				const featuredCaption = document.getElementById("featuredCaption");
-				const playlistThumbs = Array.from(
-					document.querySelectorAll(".playlist-thumb"),
-				);
-
-				function applyFeaturedScene(btn, instant = false) {
-					if (!btn) return;
-					playlistThumbs.forEach((t) => t.classList.remove("is-active"));
-					btn.classList.add("is-active");
-
-					const updateContent = () => {
-						featuredImg.src = btn.dataset.src;
-						featuredImg.alt = btn.dataset.title;
-						featuredTag.textContent = btn.dataset.tag;
-						if (featuredTypePill) {
-							featuredTypePill.textContent = btn.dataset.pill || "Ảnh thực tế";
-						}
-						featuredTitle.textContent = btn.dataset.title;
-						featuredCaption.textContent = btn.dataset.caption;
-					};
-
-					if (instant || prefersReducedMotion) {
-						featuredStage.classList.remove("is-switching");
-						updateContent();
-						return;
-					}
-
-					featuredStage.classList.add("is-switching");
-					window.setTimeout(() => {
-						updateContent();
-						featuredStage.classList.remove("is-switching");
-					}, 180);
-				}
-
-				playlistThumbs.forEach((btn) => {
-					btn.addEventListener("click", () => {
-						if (btn.classList.contains("is-active")) return;
-						applyFeaturedScene(btn, false);
-					});
-				});
-
-				// 8b. Dynamic playlist summary label (auto-updates if thumbs are added/removed)
-				const playlistSummaryEl = document.querySelector(
-					"[data-playlist-summary]",
-				);
-				if (playlistSummaryEl) {
-					const videoThumbs = playlistThumbs.filter(
-						(b) => b.dataset.type === "video" && (b.dataset.video || "").trim(),
-					).length;
-					const imageThumbs = playlistThumbs.length - videoThumbs;
-					if (videoThumbs > 0 && imageThumbs > 0) {
-						playlistSummaryEl.textContent = `${videoThumbs} Video & ${imageThumbs} phân cảnh tiêu biểu`;
-					} else if (videoThumbs > 0) {
-						playlistSummaryEl.textContent = `${videoThumbs} Video thực tế`;
-					} else {
-						playlistSummaryEl.textContent = `${imageThumbs} phân cảnh tiêu biểu`;
-					}
-				}
+				// 8. Featured Stage (1 Video & 3 Featured Images) is managed dynamically by gallery-studio.js
 
 				// 9. Dynamic Filterable Photo Gallery (auto-counts + MutationObserver + broken-image guard) + Lightbox
 				const galleryGrid = document.getElementById("galleryGrid");
@@ -4790,19 +4238,8 @@
 					});
 				}
 
-				function updateGalleryEmptyState(visibleCount) {
-					if (!galleryGrid) return;
-					let emptyEl = galleryGrid.querySelector(".gallery-empty");
-					if (visibleCount === 0) {
-						if (!emptyEl) {
-							emptyEl = document.createElement("div");
-							emptyEl.className = "gallery-empty";
-							emptyEl.textContent = "Chưa có hình ảnh nào trong danh mục này.";
-							galleryGrid.appendChild(emptyEl);
-						}
-					} else if (emptyEl) {
-						emptyEl.remove();
-					}
+				function updateGalleryEmptyState() {
+					// Handled by gallery-studio.js (inline upload slot per category + "Tất cả" aggregation empty state)
 				}
 
 				function syncGalleryCounts() {
@@ -4895,11 +4332,24 @@
 						.querySelectorAll(".gallery-item")
 						.forEach(bindGalleryImageHealth);
 
-					const galleryMutationObserver = new MutationObserver(() => {
+					const galleryMutationObserver = new MutationObserver((mutations) => {
+						const relevant = mutations.some((m) => {
+							if (m.type === "attributes") return true;
+							if (m.target !== galleryGrid) return false;
+							const touched = [...m.addedNodes, ...m.removedNodes];
+							return touched.some(
+								(n) => n.nodeType === 1 && n.classList.contains("gallery-item"),
+							);
+						});
+						if (!relevant) return;
 						galleryGrid
 							.querySelectorAll(".gallery-item")
 							.forEach(bindGalleryImageHealth);
-						applyGalleryFilter(currentFilter, false);
+						if (currentFilter === "all") {
+							syncGalleryCounts();
+						} else {
+							applyGalleryFilter(currentFilter, false);
+						}
 					});
 					galleryMutationObserver.observe(galleryGrid, {
 						childList: true,
@@ -4969,9 +4419,7 @@
 					}
 
 					lightboxMeta.textContent = `${current.title} (${currentIndex + 1} / ${activeItems.length})`;
-					if (syncFeaturedOnNav && playlistThumbs[currentIndex]) {
-						applyFeaturedScene(playlistThumbs[currentIndex], true);
-					}
+
 				}
 
 				function closeLightbox() {
@@ -4983,6 +4431,12 @@
 
 				if (galleryGrid) {
 					galleryGrid.addEventListener("click", (e) => {
+						if (
+							galleryGrid.classList.contains("is-edit-mode") ||
+							e.target.closest(".bk-card-edit-btn") ||
+							e.target.closest(".gallery-upload-slot")
+						)
+							return;
 						const item = e.target.closest(".gallery-item");
 						if (!item || item.dataset.broken === "true") return;
 						const visibleItems = getValidGalleryItems()
@@ -5003,28 +4457,8 @@
 					});
 				}
 
-				function openFeaturedLightbox() {
-					const featuredItems = playlistThumbs.map((btn) => ({
-						type: btn.dataset.type || "image",
-						videoSrc: btn.dataset.video || "",
-						src: btn.dataset.src,
-						title: btn.dataset.title,
-					}));
-					const activeIdx = playlistThumbs.findIndex((btn) =>
-						btn.classList.contains("is-active"),
-					);
-					openLightbox(featuredItems, Math.max(activeIdx, 0), {
-						syncFeatured: true,
-					});
-				}
-
-				featuredStage.addEventListener("click", openFeaturedLightbox);
-				featuredStage.addEventListener("keydown", (e) => {
-					if (e.key === "Enter" || e.key === " ") {
-						e.preventDefault();
-						openFeaturedLightbox();
-					}
-				});
+				// Expose Lightbox opener for gallery-studio.js (featured video + 3 featured images)
+				window.BKOpenLightbox = openLightbox;
 
 				lightboxClose.addEventListener("click", (e) => {
 					e.stopPropagation();
@@ -5112,5 +4546,6 @@
 				}
 			})();
 		</script>
+		<script src="gallery-studio.js" defer></script>
 	</body>
 </html>
