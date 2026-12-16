@@ -1,0 +1,3353 @@
+<!doctype html>
+<html lang="vi">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Thư viện Hình ảnh &amp; Video — Công ty TNHH Bình Khương</title>
+		<meta
+			name="description"
+			content="Toàn bộ thư viện hình ảnh và video thực tế đội tàu, sà lan 500 - 3.000 tấn, đội xe vận tải đa phương thức, cảng biển và tuyến Campuchia của Công ty TNHH Bình Khương."
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+			rel="stylesheet"
+		/>
+		<script>
+			document.documentElement.classList.add("js-reveal-ready");
+		</script>
+		<style>
+			:root {
+				--bk-green-primary: #007a3d;
+				--bk-green-hover: #006331;
+				--bk-green-dark: #0b3b24;
+				--bk-green-soft: #e6f4ec;
+				--bk-green-mid: #16a34a;
+				--bk-red-accent: #c81e24;
+				--bk-red-hover: #a9161b;
+
+				--bk-bg-white: #ffffff;
+				--bk-bg-subtle: #f6faf7;
+
+				--bk-text-main: #18241f;
+				--bk-text-muted: #54655e;
+				--bk-text-light: #d5e8dc;
+				--bk-border: #d5e2db;
+				--bk-border-light: #e6efea;
+
+				--bk-video-overlay: linear-gradient(
+					95deg,
+					rgba(11, 59, 36, 0.9) 0%,
+					rgba(11, 59, 36, 0.72) 55%,
+					rgba(11, 59, 36, 0.48) 100%
+				);
+
+				--bk-radius-sm: 8px;
+				--bk-radius-md: 14px;
+				--bk-radius-lg: 20px;
+				--bk-shadow-sm: 0 2px 10px rgba(11, 59, 36, 0.06);
+				--bk-shadow-md: 0 12px 32px rgba(11, 59, 36, 0.1);
+				--bk-shadow-lg: 0 20px 50px rgba(11, 59, 36, 0.16);
+				--bk-container: 1200px;
+				--bk-header-h: 78px;
+				--bk-transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+			}
+
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			html {
+				scroll-behavior: smooth;
+				font-size: 16px;
+			}
+
+			body {
+				font-family:
+					"Be Vietnam Pro",
+					-apple-system,
+					BlinkMacSystemFont,
+					"Segoe UI",
+					Roboto,
+					sans-serif;
+				color: var(--bk-text-main);
+				background-color: var(--bk-bg-white);
+				line-height: 1.65;
+				-webkit-font-smoothing: antialiased;
+				overflow-x: hidden;
+			}
+
+			img {
+				display: block;
+				max-width: 100%;
+			}
+
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			button {
+				font-family: inherit;
+				cursor: pointer;
+				border: none;
+				background: none;
+			}
+
+			.container {
+				width: 100%;
+				max-width: var(--bk-container);
+				margin: 0 auto;
+				padding: 0 24px;
+			}
+
+			.section {
+				padding: 72px 0;
+			}
+
+			.section--subtle {
+				background-color: var(--bk-bg-subtle);
+			}
+
+			.section-eyebrow {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 6px 14px;
+				border-radius: 999px;
+				background-color: var(--bk-green-soft);
+				color: var(--bk-green-primary);
+				font-size: 0.8125rem;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				margin-bottom: 12px;
+			}
+
+			.section-eyebrow::before {
+				content: "";
+				width: 7px;
+				height: 7px;
+				border-radius: 50%;
+				background-color: var(--bk-green-primary);
+			}
+
+			.section-title {
+				font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+				font-weight: 800;
+				line-height: 1.25;
+				letter-spacing: -0.02em;
+				color: var(--bk-text-main);
+				margin-bottom: 10px;
+			}
+
+			.section-desc {
+				font-size: 0.98rem;
+				color: var(--bk-text-muted);
+				max-width: 680px;
+			}
+
+			/* Buttons */
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 9px;
+				padding: 12px 22px;
+				border-radius: var(--bk-radius-sm);
+				font-size: 0.92rem;
+				font-weight: 700;
+				transition: all var(--bk-transition);
+				white-space: nowrap;
+			}
+
+			.btn--primary {
+				background-color: var(--bk-green-primary);
+				color: var(--bk-bg-white);
+				box-shadow: 0 6px 18px rgba(0, 122, 61, 0.24);
+			}
+
+			.btn--primary:hover {
+				background-color: var(--bk-green-hover);
+				transform: translateY(-2px);
+			}
+
+			.btn--accent {
+				background-color: var(--bk-red-accent);
+				color: var(--bk-bg-white);
+				box-shadow: 0 6px 18px rgba(200, 30, 36, 0.28);
+			}
+
+			.btn--accent:hover {
+				background-color: var(--bk-red-hover);
+				transform: translateY(-2px);
+			}
+
+			.btn--outline-white {
+				border: 1.5px solid rgba(255, 255, 255, 0.65);
+				color: var(--bk-bg-white);
+				background-color: rgba(255, 255, 255, 0.08);
+				backdrop-filter: blur(6px);
+			}
+
+			.btn--outline-white:hover {
+				background-color: var(--bk-bg-white);
+				color: var(--bk-green-dark);
+				border-color: var(--bk-bg-white);
+			}
+
+			/* Sticky Header (100% synced with index.html) */
+			.site-header {
+				position: sticky;
+				top: 0;
+				z-index: 1000;
+				background-color: rgba(255, 255, 255, 0.96);
+				backdrop-filter: blur(10px);
+				border-bottom: 1px solid var(--bk-border-light);
+				transition: box-shadow var(--bk-transition);
+			}
+
+			.site-header.is-scrolled {
+				box-shadow: var(--bk-shadow-sm);
+			}
+
+			.site-header .container {
+				max-width: 1320px;
+			}
+
+			.scroll-progress {
+				position: absolute;
+				left: 0;
+				bottom: -1px;
+				width: 100%;
+				height: 3px;
+				background: linear-gradient(
+					90deg,
+					var(--bk-green-primary) 0%,
+					var(--bk-green-mid) 70%,
+					var(--bk-red-accent) 100%
+				);
+				transform-origin: left center;
+				transform: scaleX(0);
+				z-index: 1002;
+				pointer-events: none;
+			}
+
+			.header-inner {
+				height: var(--bk-header-h);
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 18px;
+				flex-wrap: nowrap;
+			}
+
+			.brand-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				flex-shrink: 0;
+				white-space: nowrap;
+			}
+
+			.brand-mark {
+				width: 44px;
+				height: 40px;
+				flex-shrink: 0;
+			}
+
+			.brand-text {
+				display: flex;
+				flex-direction: column;
+				line-height: 1.18;
+			}
+
+			.brand-name {
+				font-size: 0.98rem;
+				font-weight: 800;
+				color: var(--bk-green-dark);
+				letter-spacing: 0.01em;
+				white-space: nowrap;
+			}
+
+			.brand-sub {
+				font-size: 0.68rem;
+				font-weight: 600;
+				color: var(--bk-green-primary);
+				text-transform: uppercase;
+				letter-spacing: 0.04em;
+				white-space: nowrap;
+			}
+
+			.main-nav {
+				display: flex;
+				align-items: center;
+				gap: 20px;
+				flex-wrap: nowrap;
+				flex-shrink: 0;
+			}
+
+			.nav-link {
+				font-size: 0.9rem;
+				font-weight: 600;
+				color: var(--bk-text-main);
+				position: relative;
+				padding: 6px 0;
+				white-space: nowrap;
+				flex-shrink: 0;
+				transition: color var(--bk-transition);
+			}
+
+			.nav-link::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: 0;
+				width: 0;
+				height: 2.5px;
+				border-radius: 2px;
+				background-color: var(--bk-green-primary);
+				transition: width var(--bk-transition);
+			}
+
+			.nav-link:hover,
+			.nav-link.is-active {
+				color: var(--bk-green-primary);
+			}
+
+			.nav-link:hover::after,
+			.nav-link.is-active::after {
+				width: 100%;
+			}
+
+			.header-actions {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				flex-wrap: nowrap;
+				flex-shrink: 0;
+			}
+
+			.header-actions .btn {
+				padding: 10px 18px;
+				font-size: 0.875rem;
+				flex-shrink: 0;
+			}
+
+			.hotline-pill {
+				display: inline-flex;
+				align-items: center;
+				gap: 7px;
+				padding: 9px 12px;
+				border-radius: var(--bk-radius-sm);
+				background-color: var(--bk-green-soft);
+				color: var(--bk-green-dark);
+				font-size: 0.85rem;
+				font-weight: 700;
+				white-space: nowrap;
+				flex-shrink: 0;
+				transition: background-color var(--bk-transition);
+			}
+
+			.hotline-pill:hover {
+				background-color: #d5ecdf;
+			}
+
+			.hotline-pill svg {
+				color: var(--bk-green-primary);
+				flex-shrink: 0;
+			}
+
+			.lang-switch {
+				display: inline-flex;
+				align-items: center;
+				gap: 3px;
+				padding: 3px 4px;
+				border-radius: var(--bk-radius-sm);
+				background-color: var(--bk-bg-subtle);
+				border: 1px solid var(--bk-border);
+				flex-shrink: 0;
+				white-space: nowrap;
+			}
+
+			.lang-btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: 5px 8px;
+				border-radius: 5px;
+				font-size: 0.78rem;
+				font-weight: 700;
+				letter-spacing: 0.03em;
+				line-height: 1;
+				color: var(--bk-text-muted);
+				transition: all var(--bk-transition);
+			}
+
+			.lang-btn:hover {
+				color: var(--bk-green-primary);
+				background-color: var(--bk-green-soft);
+			}
+
+			.lang-btn.is-active {
+				background-color: var(--bk-green-primary);
+				color: var(--bk-bg-white);
+				pointer-events: none;
+			}
+
+			.lang-sep {
+				color: var(--bk-border);
+				font-size: 0.75rem;
+				font-weight: 600;
+				line-height: 1;
+				user-select: none;
+			}
+
+			.mobile-menu-btn {
+				display: none;
+				width: 42px;
+				height: 42px;
+				border-radius: var(--bk-radius-sm);
+				border: 1px solid var(--bk-border);
+				align-items: center;
+				justify-content: center;
+				color: var(--bk-green-dark);
+			}
+
+			.mobile-drawer {
+				display: none;
+				position: fixed;
+				top: var(--bk-header-h);
+				left: 0;
+				right: 0;
+				background-color: var(--bk-bg-white);
+				border-bottom: 1px solid var(--bk-border);
+				box-shadow: var(--bk-shadow-md);
+				padding: 20px 24px 28px;
+				z-index: 999;
+				flex-direction: column;
+				gap: 14px;
+			}
+
+			.mobile-drawer.is-open {
+				display: flex;
+			}
+
+			.mobile-drawer a {
+				font-weight: 600;
+				padding: 10px 0;
+				border-bottom: 1px solid var(--bk-border-light);
+			}
+
+			/* Compact Page Banner */
+			.page-banner {
+				position: relative;
+				padding: 64px 0 58px;
+				background-color: var(--bk-green-dark);
+				color: var(--bk-bg-white);
+				overflow: hidden;
+			}
+
+			.page-banner__bg {
+				position: absolute;
+				inset: 0;
+				z-index: 0;
+			}
+
+			.page-banner__bg img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: center 50%;
+			}
+
+			.page-banner__overlay {
+				position: absolute;
+				inset: 0;
+				background: var(--bk-video-overlay);
+				z-index: 1;
+			}
+
+			.page-banner__content {
+				position: relative;
+				z-index: 2;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 24px;
+			}
+
+			.breadcrumb {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				font-size: 0.84rem;
+				color: var(--bk-text-light);
+				margin-bottom: 12px;
+			}
+
+			.breadcrumb a:hover {
+				color: #86efac;
+				text-decoration: underline;
+			}
+
+			.page-banner__title {
+				font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+				font-weight: 800;
+				line-height: 1.2;
+				margin-bottom: 12px;
+			}
+
+			.page-banner__desc {
+				max-width: 660px;
+				font-size: 1rem;
+				color: rgba(255, 255, 255, 0.88);
+				margin-bottom: 20px;
+			}
+
+			.banner-pills {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+
+			.banner-pill {
+				display: inline-flex;
+				align-items: center;
+				gap: 7px;
+				padding: 6px 14px;
+				border-radius: 999px;
+				background-color: rgba(255, 255, 255, 0.14);
+				border: 1px solid rgba(255, 255, 255, 0.25);
+				font-size: 0.8rem;
+				font-weight: 700;
+				backdrop-filter: blur(6px);
+			}
+
+			/* Video Hub Section */
+			.video-grid {
+				display: grid;
+				grid-template-columns: 1.45fr 1fr;
+				gap: 28px;
+				margin-top: 32px;
+				align-items: stretch;
+			}
+
+			.video-feature-card {
+				background-color: var(--bk-bg-white);
+				border: 1px solid var(--bk-border);
+				border-radius: var(--bk-radius-lg);
+				overflow: hidden;
+				box-shadow: var(--bk-shadow-sm);
+				display: flex;
+				flex-direction: column;
+			}
+
+			.video-player-wrap {
+				position: relative;
+				background-color: #071910;
+				aspect-ratio: 16 / 9;
+			}
+
+			.video-player-wrap video {
+				width: 100%;
+				height: 100%;
+				object-fit: contain;
+				display: block;
+				background-color: #071910;
+			}
+
+			.video-feature-body {
+				padding: 22px 24px;
+			}
+
+			.video-tag {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				padding: 4px 11px;
+				border-radius: 999px;
+				background-color: #fee2e2;
+				color: var(--bk-red-accent);
+				font-size: 0.75rem;
+				font-weight: 700;
+				margin-bottom: 10px;
+			}
+
+			.video-feature-body h3 {
+				font-size: 1.18rem;
+				font-weight: 800;
+				color: var(--bk-green-dark);
+				margin-bottom: 6px;
+			}
+
+			.video-feature-body p {
+				font-size: 0.92rem;
+				color: var(--bk-text-muted);
+			}
+
+			.video-side-panel {
+				background-color: var(--bk-bg-white);
+				border: 1px solid var(--bk-border);
+				border-radius: var(--bk-radius-lg);
+				padding: 26px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: 20px;
+			}
+
+			.video-side-panel h3 {
+				font-size: 1.12rem;
+				font-weight: 800;
+				color: var(--bk-green-dark);
+				margin-bottom: 8px;
+			}
+
+			.video-side-panel p {
+				font-size: 0.9rem;
+				color: var(--bk-text-muted);
+			}
+
+			.upcoming-slots {
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+			}
+
+			.upcoming-slot {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				padding: 12px 14px;
+				border-radius: var(--bk-radius-sm);
+				background-color: var(--bk-bg-subtle);
+				border: 1px dashed var(--bk-border);
+			}
+
+			.upcoming-slot__icon {
+				width: 38px;
+				height: 38px;
+				border-radius: 10px;
+				background-color: var(--bk-green-soft);
+				color: var(--bk-green-primary);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				flex-shrink: 0;
+			}
+
+			.upcoming-slot strong {
+				display: block;
+				font-size: 0.88rem;
+				color: var(--bk-text-main);
+			}
+
+			.upcoming-slot span {
+				font-size: 0.78rem;
+				color: var(--bk-text-muted);
+			}
+
+			/* Full Gallery Toolbar & Grid */
+			.gallery-toolbar {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 16px;
+				margin: 32px 0 24px;
+				position: sticky;
+				top: calc(var(--bk-header-h) + 8px);
+				z-index: 40;
+				padding: 14px 18px;
+				border-radius: var(--bk-radius-md);
+				background-color: rgba(255, 255, 255, 0.94);
+				backdrop-filter: blur(8px);
+				border: 1px solid var(--bk-border-light);
+				box-shadow: var(--bk-shadow-sm);
+			}
+
+			.gallery-filters {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+			}
+
+			.filter-btn {
+				padding: 8px 16px;
+				border-radius: 999px;
+				font-size: 0.85rem;
+				font-weight: 600;
+				color: var(--bk-text-muted);
+				background-color: var(--bk-bg-subtle);
+				border: 1px solid var(--bk-border);
+				transition: all var(--bk-transition);
+			}
+
+			.filter-btn:hover {
+				border-color: var(--bk-green-primary);
+				color: var(--bk-green-primary);
+			}
+
+			.filter-btn.is-active {
+				background-color: var(--bk-green-primary);
+				color: var(--bk-bg-white);
+				border-color: var(--bk-green-primary);
+			}
+
+			.gallery-count {
+				font-size: 0.84rem;
+				color: var(--bk-text-muted);
+				font-weight: 600;
+			}
+
+			.gallery-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 18px;
+			}
+
+			.gallery-item {
+				position: relative;
+				aspect-ratio: 4 / 3;
+				border-radius: var(--bk-radius-md);
+				overflow: hidden;
+				background-color: var(--bk-green-soft);
+				border: 1px solid var(--bk-border-light);
+				cursor: pointer;
+			}
+
+			.gallery-item.is-hidden,
+			.gallery-item.is-broken {
+				display: none;
+			}
+
+			.gallery-empty {
+				grid-column: 1 / -1;
+				padding: 40px 24px;
+				text-align: center;
+				border-radius: var(--bk-radius-md);
+				border: 1px dashed var(--bk-border);
+				background-color: var(--bk-bg-subtle);
+				color: var(--bk-text-muted);
+				font-weight: 600;
+			}
+
+			.gallery-item img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: transform 0.45s ease;
+			}
+
+			.gallery-item:hover img {
+				transform: scale(1.07);
+			}
+
+			.gallery-item__caption {
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					180deg,
+					transparent 42%,
+					rgba(11, 59, 36, 0.88) 100%
+				);
+				opacity: 0;
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-end;
+				padding: 14px;
+				color: var(--bk-bg-white);
+				transition: opacity var(--bk-transition);
+			}
+
+			.gallery-item:hover .gallery-item__caption {
+				opacity: 1;
+			}
+
+			.gallery-item__cat {
+				font-size: 0.72rem;
+				font-weight: 700;
+				text-transform: uppercase;
+				color: #86efac;
+				letter-spacing: 0.04em;
+			}
+
+			.gallery-item__title {
+				font-size: 0.86rem;
+				font-weight: 700;
+				line-height: 1.35;
+			}
+
+			/* Bottom CTA Strip */
+			.cta-strip {
+				background: linear-gradient(
+					135deg,
+					#072919 0%,
+					var(--bk-green-dark) 60%,
+					#0f4d2e 100%
+				);
+				color: var(--bk-bg-white);
+				padding: 58px 0;
+			}
+
+			.cta-strip__inner {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 24px;
+			}
+
+			.cta-strip h2 {
+				font-size: clamp(1.45rem, 2.5vw, 2rem);
+				font-weight: 800;
+				margin-bottom: 6px;
+			}
+
+			.cta-strip p {
+				color: var(--bk-text-light);
+				font-size: 0.96rem;
+			}
+
+			.cta-strip__actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+			}
+
+			/* Footer */
+			.site-footer {
+				background-color: #072617;
+				color: var(--bk-text-light);
+				padding: 56px 0 26px;
+				border-top: 1px solid rgba(255, 255, 255, 0.08);
+			}
+
+			.footer-grid {
+				display: grid;
+				grid-template-columns: 1.4fr 0.85fr 1fr 1.15fr;
+				gap: 36px;
+				padding-bottom: 34px;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+			}
+
+			.footer-title {
+				font-size: 0.95rem;
+				font-weight: 800;
+				color: var(--bk-bg-white);
+				margin-bottom: 14px;
+				text-transform: uppercase;
+				letter-spacing: 0.04em;
+			}
+
+			.footer-desc {
+				font-size: 0.875rem;
+				line-height: 1.65;
+				margin: 14px 0 18px;
+				color: rgba(213, 232, 220, 0.85);
+			}
+
+			.footer-tax {
+				display: inline-block;
+				padding: 6px 12px;
+				border-radius: 6px;
+				background-color: rgba(255, 255, 255, 0.08);
+				font-size: 0.8rem;
+				font-weight: 700;
+				color: var(--bk-bg-white);
+			}
+
+			.footer-links {
+				list-style: none;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				font-size: 0.88rem;
+			}
+
+			.footer-links a:hover {
+				color: #86efac;
+			}
+
+			.footer-bottom {
+				padding-top: 22px;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				align-items: center;
+				gap: 12px;
+				font-size: 0.82rem;
+				color: rgba(213, 232, 220, 0.7);
+			}
+
+			/* Lightbox */
+			.lightbox {
+				position: fixed;
+				inset: 0;
+				z-index: 2000;
+				background-color: rgba(7, 24, 15, 0.94);
+				backdrop-filter: blur(8px);
+				display: none;
+				align-items: center;
+				justify-content: center;
+				padding: 24px;
+			}
+
+			.lightbox.is-open {
+				display: flex;
+			}
+
+			.lightbox-dialog {
+				position: relative;
+				max-width: 1040px;
+				width: 100%;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 14px;
+			}
+
+			.lightbox-img {
+				max-height: 78vh;
+				width: auto;
+				border-radius: var(--bk-radius-md);
+				box-shadow: var(--bk-shadow-lg);
+				border: 1px solid rgba(255, 255, 255, 0.16);
+			}
+
+			.lightbox-meta {
+				color: var(--bk-bg-white);
+				text-align: center;
+				font-size: 0.95rem;
+				font-weight: 600;
+			}
+
+			.lightbox-close,
+			.lightbox-nav {
+				position: fixed;
+				z-index: 10;
+				width: 46px;
+				height: 46px;
+				border-radius: 50%;
+				background-color: rgba(255, 255, 255, 0.14);
+				color: var(--bk-bg-white);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 1.35rem;
+				transition: background-color var(--bk-transition);
+			}
+
+			.lightbox-close:hover,
+			.lightbox-nav:hover {
+				background-color: var(--bk-green-primary);
+			}
+
+			.lightbox-close {
+				top: 22px;
+				right: 24px;
+			}
+			.lightbox-prev {
+				left: 22px;
+				top: 50%;
+				transform: translateY(-50%);
+			}
+			.lightbox-next {
+				right: 22px;
+				top: 50%;
+				transform: translateY(-50%);
+			}
+
+			/* Floating FABs */
+			.floating-actions {
+				position: fixed;
+				right: 22px;
+				bottom: 24px;
+				z-index: 950;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+			}
+
+			.fab-btn {
+				width: 52px;
+				height: 52px;
+				border-radius: 50%;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				color: var(--bk-bg-white);
+				box-shadow: var(--bk-shadow-md);
+				transition: transform var(--bk-transition);
+			}
+
+			.fab-btn--call {
+				background-color: var(--bk-red-accent);
+			}
+
+			.fab-btn--top {
+				background-color: var(--bk-green-primary);
+				opacity: 0;
+				pointer-events: none;
+				transform: translateY(14px) scale(0.9);
+				transition:
+					opacity 0.28s ease,
+					transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+			}
+
+			.fab-btn--top.is-shown {
+				opacity: 1;
+				pointer-events: auto;
+				transform: translateY(0) scale(1);
+			}
+
+			/* Scroll Reveal */
+			.js-reveal-ready [data-reveal] {
+				opacity: 0;
+				will-change: opacity, transform;
+				transition:
+					opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+					transform 0.62s cubic-bezier(0.22, 1, 0.36, 1)
+						var(--reveal-delay, 0ms);
+			}
+
+			.js-reveal-ready [data-reveal="up"] {
+				transform: translate3d(0, 26px, 0);
+			}
+			.js-reveal-ready [data-reveal="zoom"] {
+				transform: scale(0.94) translate3d(0, 14px, 0);
+			}
+			.js-reveal-ready [data-reveal].is-revealed {
+				opacity: 1;
+				transform: translate3d(0, 0, 0) scale(1);
+			}
+
+			@keyframes galleryPopIn {
+				from {
+					opacity: 0;
+					transform: translate3d(0, 14px, 0) scale(0.97);
+				}
+				to {
+					opacity: 1;
+					transform: translate3d(0, 0, 0) scale(1);
+				}
+			}
+			.gallery-item.is-filter-enter {
+				animation: galleryPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+			}
+
+			@media (max-width: 1260px) {
+				.hotline-pill {
+					display: none;
+				}
+				.main-nav {
+					gap: 16px;
+				}
+			}
+
+			@media (max-width: 1024px) {
+				.main-nav,
+				.hotline-pill {
+					display: none;
+				}
+				.mobile-menu-btn {
+					display: inline-flex;
+				}
+				.video-grid {
+					grid-template-columns: 1fr;
+				}
+				.gallery-grid {
+					grid-template-columns: repeat(3, 1fr);
+				}
+				.footer-grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+
+			@media (max-width: 640px) {
+				.section {
+					padding: 52px 0;
+				}
+				.header-actions .btn {
+					display: none;
+				}
+				.gallery-toolbar {
+					position: static;
+				}
+				.gallery-grid {
+					grid-template-columns: repeat(2, 1fr);
+					gap: 12px;
+				}
+				.footer-grid {
+					grid-template-columns: 1fr;
+				}
+				.brand-mark {
+					width: 38px;
+					height: 36px;
+				}
+				.brand-name {
+					font-size: 0.9rem;
+				}
+				.brand-sub {
+					font-size: 0.6rem;
+				}
+			}
+
+			@media (max-width: 480px) {
+				.brand-sub {
+					display: none;
+				}
+				.brand-name {
+					font-size: 0.82rem;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto;
+				}
+				.js-reveal-ready [data-reveal] {
+					opacity: 1 !important;
+					transform: none !important;
+					transition: none !important;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!-- STICKY HEADER -->
+		<header class="site-header" id="siteHeader">
+			<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+			<div class="container header-inner">
+				<a
+					href="index.html"
+					class="brand-link"
+					aria-label="Công ty TNHH Bình Khương"
+				>
+					<svg
+						class="brand-mark"
+						viewBox="0 0 64 56"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						aria-hidden="true"
+					>
+						<rect
+							width="64"
+							height="56"
+							rx="10"
+							fill="#F6FAF7"
+							stroke="#D5E2DB"
+							stroke-width="1.5"
+						/>
+						<path
+							d="M12 13C21 15 26 11 32 16C35 19 35 25 30 28C36 30 37 38 30 43C24 47 16 44 11 45C17 40 24 41 27 37C30 33 27 29 22 29H15V24H23C27 24 29 21 26 18C23 16 17 17 12 13Z"
+							fill="#007A3D"
+						/>
+						<path
+							d="M12 13C20 14 25 11 31 15L26 19C22 17 17 17 12 13Z"
+							fill="#C81E24"
+						/>
+						<path
+							d="M35 27C41 20 47 14 54 12C49 18 45 23 40 28C45 33 49 38 55 44C47 43 41 37 35 30V27Z"
+							fill="#007A3D"
+						/>
+						<path
+							d="M39 28C44 33 49 38 55 44C48 43 42 38 37 31L39 28Z"
+							fill="#C81E24"
+						/>
+					</svg>
+					<div class="brand-text">
+						<span class="brand-name">BÌNH KHƯƠNG CO.,LTD</span>
+						<span class="brand-sub">Vận tải thủy nội địa &amp; Campuchia</span>
+					</div>
+				</a>
+
+				<nav class="main-nav" aria-label="Điều hướng chính">
+					<a href="index.html" class="nav-link">Trang chủ</a>
+					<a href="index.html#dich-vu" class="nav-link">Dịch vụ</a>
+					<a href="thu-vien.html" class="nav-link is-active"
+						>Thư viện Ảnh &amp; Video</a
+					>
+					<a href="index.html#nang-luc" class="nav-link">Năng lực &amp; ISO</a>
+					<a href="index.html#khach-hang" class="nav-link">Khách hàng</a>
+				</nav>
+
+				<div class="header-actions">
+					<div class="lang-switch" role="group" aria-label="Chuyển ngôn ngữ">
+						<a
+							href="thu-vien.html"
+							class="lang-btn is-active"
+							hreflang="vi"
+							aria-current="page"
+							>VN</a
+						>
+						<span class="lang-sep" aria-hidden="true">|</span>
+						<a
+							href="index-en.html"
+							class="lang-btn"
+							hreflang="en"
+							title="Switch to English"
+							>EN</a
+						>
+					</div>
+					<a href="tel:02862699776" class="hotline-pill">
+						<svg
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path
+								d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+							/>
+						</svg>
+						(0286) 269 9776
+					</a>
+					<a href="index.html#lien-he" class="btn btn--accent">Nhận báo giá</a>
+					<button
+						type="button"
+						class="mobile-menu-btn"
+						id="mobileMenuBtn"
+						aria-label="Mở menu điều hướng"
+						aria-expanded="false"
+					>
+						<svg
+							width="22"
+							height="22"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.2"
+							stroke-linecap="round"
+						>
+							<line x1="3" y1="6" x2="21" y2="6" />
+							<line x1="3" y1="12" x2="21" y2="12" />
+							<line x1="3" y1="18" x2="21" y2="18" />
+						</svg>
+					</button>
+				</div>
+			</div>
+
+			<div class="mobile-drawer" id="mobileDrawer">
+				<a href="index.html">Trang chủ</a>
+				<a href="index.html#dich-vu">Dịch vụ cốt lõi</a>
+				<a href="#video-thuc-te">Video thực tế</a>
+				<a href="#hinh-anh-thuc-te"
+					>Toàn bộ hình ảnh (<span data-count-value="all">0</span>)</a
+				>
+				<a href="index.html#nang-luc">Năng lực &amp; ISO</a>
+				<a
+					href="tel:02862699776"
+					style="color: var(--bk-green-primary); font-weight: 700"
+					>Hotline 24/7: (0286) 269 9776</a
+				>
+				<a
+					href="index.html#lien-he"
+					class="btn btn--accent"
+					style="margin-top: 8px"
+					>Gửi yêu cầu báo giá</a
+				>
+			</div>
+		</header>
+
+		<main id="top">
+			<!-- PAGE BANNER -->
+			<section class="page-banner">
+				<div class="page-banner__bg">
+					<img
+						src="images/campuchia/1797390849342_2483405159109767160_2483405159109767160_b37d57053608d78854365d321d8e6e9b.jpg"
+						alt="Đội tàu Bình Khương hoạt động tại tuyến Campuchia"
+					/>
+				</div>
+				<div class="page-banner__overlay" aria-hidden="true"></div>
+				<div class="container page-banner__content">
+					<div>
+						<nav class="breadcrumb" aria-label="Đường dẫn">
+							<a href="index.html">Trang chủ</a>
+							<span>/</span>
+							<span>Thư viện Hình ảnh &amp; Video</span>
+						</nav>
+						<h1 class="page-banner__title">
+							Thư viện Đội tàu, Đội xe &amp; Tuyến Campuchia
+						</h1>
+						<p class="page-banner__desc">
+							Tổng hợp toàn bộ hình ảnh và video thực tế hoạt động vận tải đường
+							thủy nội địa, giao thương xuyên biên giới Campuchia, đội xe kết
+							hợp đa phương thức và khai thác cảng biển 24/7.
+						</p>
+						<div class="banner-pills">
+							<span class="banner-pill"
+								><span data-count-value="all">0</span> Hình ảnh thực tế</span
+							>
+							<span class="banner-pill"
+								><span data-video-count>0</span> Video thực tế</span
+							>
+							<span class="banner-pill"
+								>Sà lan 500 – 3.000 tấn &amp; Đội xe</span
+							>
+						</div>
+					</div>
+					<a href="index.html#doi-tau" class="btn btn--outline-white">
+						<svg
+							width="17"
+							height="17"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<line x1="19" y1="12" x2="5" y2="12" />
+							<polyline points="12 19 5 12 12 5" />
+						</svg>
+						Quay lại Trang chủ
+					</a>
+				</div>
+			</section>
+
+			<!-- SECTION A: REAL VIDEO HUB -->
+			<section class="section section--subtle" id="video-thuc-te">
+				<div class="container">
+					<div data-reveal="up">
+						<span class="section-eyebrow">Video thực tế</span>
+						<h2 class="section-title">Ghi hình vận hành tàu &amp; cảng biển</h2>
+						<p class="section-desc">
+							Xem trực tiếp hoạt động tàu Bình Khương trên tuyến vận tải xuyên
+							biên giới sang Campuchia và các khung chờ sẵn sàng mở rộng khi bổ
+							sung thêm video mới.
+						</p>
+					</div>
+
+					<div class="video-grid">
+						<article class="video-feature-card" data-reveal="up">
+							<div class="video-player-wrap">
+								<video
+									controls
+									playsinline
+									preload="metadata"
+									poster="images/campuchia/1797390849342_2483405159109767160_2483405159109767160_b37d57053608d78854365d321d8e6e9b.jpg"
+								>
+									<source
+										src="images/campuchia/1797390849446_2483405159109767160_2483405159109767160.mp4"
+										type="video/mp4"
+									/>
+									Trình duyệt của bạn không hỗ trợ phát video HTML5.
+								</video>
+							</div>
+							<div class="video-feature-body">
+								<span class="video-tag">Video MP4 • Tuyến Campuchia</span>
+								<h3>
+									Tàu vận tải Bình Khương khai thác tuyến Việt Nam – Campuchia
+								</h3>
+								<p>
+									Ghi nhận trực tiếp đội tàu trên hành trình kết nối cảng biển,
+									cửa khẩu và các khu vực sản xuất tại Campuchia.
+								</p>
+							</div>
+						</article>
+
+						<aside
+							class="video-side-panel"
+							data-reveal="up"
+							style="--reveal-delay: 100ms"
+						>
+							<div>
+								<h3>Kho video đang tiếp tục cập nhật</h3>
+								<p>
+									Trang thư viện đã thiết kế sẵn cấu trúc phát trực tuyến nhẹ
+									(preload metadata) giúp bạn dễ dàng bổ sung thêm các clip tàu
+									nội địa, cảng biển và bốc xếp khi hoàn tất tải lên.
+								</p>
+							</div>
+
+							<div class="upcoming-slots">
+								<div class="upcoming-slot">
+									<span class="upcoming-slot__icon">
+										<svg
+											width="18"
+											height="18"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2.1"
+										>
+											<polygon points="5 3 19 12 5 21 5 3" />
+										</svg>
+									</span>
+									<div>
+										<strong>Video hành trình sà lan nội địa</strong>
+										<span>Vị trí sẵn sàng gắn file MP4 mới</span>
+									</div>
+								</div>
+								<div class="upcoming-slot">
+									<span class="upcoming-slot__icon">
+										<svg
+											width="18"
+											height="18"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2.1"
+										>
+											<polygon points="5 3 19 12 5 21 5 3" />
+										</svg>
+									</span>
+									<div>
+										<strong>Video bốc xếp &amp; cập cảng biển</strong>
+										<span>Vị trí sẵn sàng gắn file MP4 mới</span>
+									</div>
+								</div>
+								<div class="upcoming-slot">
+									<span class="upcoming-slot__icon">
+										<svg
+											width="18"
+											height="18"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2.1"
+										>
+											<polygon points="5 3 19 12 5 21 5 3" />
+										</svg>
+									</span>
+									<div>
+										<strong>Video điều phối đội xe đa phương thức</strong>
+										<span>Vị trí sẵn sàng gắn file MP4 mới</span>
+									</div>
+								</div>
+							</div>
+
+							<a
+								href="#hinh-anh-thuc-te"
+								class="btn btn--primary"
+								style="width: 100%"
+							>
+								<span
+									>Xem toàn bộ <span data-count-value="all">0</span> hình ảnh
+									bên dưới</span
+								>
+							</a>
+						</aside>
+					</div>
+				</div>
+			</section>
+
+			<!-- SECTION B: COMPLETE PHOTO ARCHIVE -->
+			<section class="section" id="hinh-anh-thuc-te">
+				<div class="container">
+					<div data-reveal="up">
+						<span class="section-eyebrow">Thư viện đầy đủ</span>
+						<h2 class="section-title">
+							Toàn bộ <span data-count-value="all">0</span> hình ảnh thực tế
+						</h2>
+						<p class="section-desc">
+							Lọc nhanh theo từng nhóm hoạt động và nhấn vào bất kỳ hình ảnh nào
+							để xem chế độ phóng to toàn màn hình.
+						</p>
+					</div>
+
+					<div class="gallery-toolbar">
+						<div
+							class="gallery-filters"
+							role="tablist"
+							aria-label="Lọc toàn bộ hình ảnh"
+						>
+							<button
+								type="button"
+								class="filter-btn is-active"
+								data-filter="all"
+							>
+								Tất cả (<span data-count-value="all">0</span>)
+							</button>
+							<button type="button" class="filter-btn" data-filter="cambodia">
+								Tàu tại Campuchia (<span data-count-value="cambodia">0</span>)
+							</button>
+							<button type="button" class="filter-btn" data-filter="trucks">
+								Đội xe vận tải (<span data-count-value="trucks">0</span>)
+							</button>
+							<button type="button" class="filter-btn" data-filter="fleet">
+								Đội sà lan (<span data-count-value="fleet">0</span>)
+							</button>
+							<button type="button" class="filter-btn" data-filter="port">
+								Cảng biển &amp; Xếp dỡ (<span data-count-value="port">0</span>)
+							</button>
+							<button type="button" class="filter-btn" data-filter="ops247">
+								Vận hành 24/7 (<span data-count-value="ops247">0</span>)
+							</button>
+						</div>
+						<span class="gallery-count" id="galleryVisibleCount"></span>
+					</div>
+
+					<div class="gallery-grid" id="galleryGrid">
+						<figure
+							class="gallery-item"
+							data-category="cambodia"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/campuchia/1797390849342_2483405159109767160_2483405159109767160_b37d57053608d78854365d321d8e6e9b.jpg"
+								alt="Tàu Bình Khương vận chuyển hàng hóa tại tuyến Campuchia"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Tuyến Campuchia</span>
+								<span class="gallery-item__title"
+									>Tàu Bình Khương vận chuyển hàng hóa tại tuyến Campuchia</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="cambodia"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/campuchia/1797390849377_2483405159109767160_2483405159109767160_32559d805657600600f8cc2a9b7351da.jpg"
+								alt="Hành trình giao thương đường thủy Việt Nam – Campuchia"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Tuyến Campuchia</span>
+								<span class="gallery-item__title"
+									>Hành trình giao thương đường thủy Việt Nam – Campuchia</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="cambodia"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/campuchia/1797390849417_2483405159109767160_2483405159109767160_410b1d63ed8ae015f7618c1ff0dac328.jpg"
+								alt="Đội sà lan Bình Khương cập khu vực cảng Campuchia"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Tuyến Campuchia</span>
+								<span class="gallery-item__title"
+									>Đội sà lan Bình Khương cập khu vực cảng Campuchia</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="cambodia"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/campuchia/1797390849469_2483405159109767160_2483405159109767160_e33df758722f597caa327ab88207d658.jpg"
+								alt="Vận hành tuyến đường thủy xuyên biên giới sang Campuchia"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Tuyến Campuchia</span>
+								<span class="gallery-item__title"
+									>Vận hành tuyến đường thủy xuyên biên giới sang
+									Campuchia</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="cambodia"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/campuchia/1797391980330_2483405159109767160_2483405159109767160_68feab1b5952bce2eb7e5e3b09cb3d64.jpg"
+								alt="Hoạt động giao nhận & trung chuyển hàng hóa tại Campuchia"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Tuyến Campuchia</span>
+								<span class="gallery-item__title"
+									>Hoạt động giao nhận & trung chuyển hàng hóa tại
+									Campuchia</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="cambodia"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/campuchia/1797391988889_2483405159109767160_2483405159109767160_d994c5474e2ac809768ceb0b0f01e423.jpg"
+								alt="Tàu hàng & phương tiện Bình Khương khai thác tại Campuchia"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Tuyến Campuchia</span>
+								<span class="gallery-item__title"
+									>Tàu hàng & phương tiện Bình Khương khai thác tại
+									Campuchia</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="trucks"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797331255100_2483405159109767160_2483405159109767160_fde6c6a6591d1cae9758eb5120683c65.jpg"
+								alt="Đội xe vận tải đường bộ kết hợp đa phương thức Bình Khương"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội xe vận tải</span>
+								<span class="gallery-item__title"
+									>Đội xe vận tải đường bộ kết hợp đa phương thức Bình
+									Khương</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="trucks"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797391640455_2483405159109767160_2483405159109767160_3314ef4029502e21c8c521b01a995c80.jpg"
+								alt="Phương tiện vận tải đường bộ trung chuyển hàng hóa tại bến cảng"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội xe vận tải</span>
+								<span class="gallery-item__title"
+									>Phương tiện vận tải đường bộ trung chuyển hàng hóa tại bến
+									cảng</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="trucks"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797391710115_2483405159109767160_2483405159109767160_1e17297e09e983568a7d3df9b37b39df.jpg"
+								alt="Đội xe Bình Khương sẵn sàng giao nhận hàng hóa linh hoạt 24/7"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội xe vận tải</span>
+								<span class="gallery-item__title"
+									>Đội xe Bình Khương sẵn sàng giao nhận hàng hóa linh hoạt
+									24/7</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="ops247"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797328351189_2483405159109767160_2483405159109767160_958cea2783c0093d26a6d8bb90565025.jpg"
+								alt="Giám sát điều hành trực tiếp tại bến cảng"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Vận hành 24/7</span>
+								<span class="gallery-item__title"
+									>Giám sát điều hành trực tiếp tại bến cảng</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="ops247"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797328714655_2483405159109767160_2483405159109767160_4e04f38562c576b9206eb79f02834fff.jpg"
+								alt="Tàu cập cảng làm hàng ca chiều tối"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Vận hành 24/7</span>
+								<span class="gallery-item__title"
+									>Tàu cập cảng làm hàng ca chiều tối</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="ops247"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797335275712_2483405159109767160_2483405159109767160_a7075e24e55f0da45d65fbf201154bd0.jpg"
+								alt="Khai thác cảng biển và tàu xuyên đêm 24/7"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Vận hành 24/7</span>
+								<span class="gallery-item__title"
+									>Khai thác cảng biển và tàu xuyên đêm 24/7</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="ops247"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797335279592_2483405159109767160_2483405159109767160_10e88d7a36717db4e1e348117ba79742.jpg"
+								alt="Tàu vận tải hoạt động liên tục ca đêm đảm bảo tiến độ"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Vận hành 24/7</span>
+								<span class="gallery-item__title"
+									>Tàu vận tải hoạt động liên tục ca đêm đảm bảo tiến độ</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327521700_2483405159109767160_2483405159109767160_f3aa736ab3351645ec8edfba991e58b6.jpg"
+								alt="Đội sà lan Bình Khương hành trình trên tuyến sông lớn (1)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội sà lan Bình Khương hành trình trên tuyến sông lớn
+									#1</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327521722_2483405159109767160_2483405159109767160_c03547f136287ef49aa69c411b8f8acf.jpg"
+								alt="Vận chuyển hàng hóa đường thủy nội địa an toàn (2)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Vận chuyển hàng hóa đường thủy nội địa an toàn #2</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327521745_2483405159109767160_2483405159109767160_b55cc704bfc17cfefc2707560743cfe3.jpg"
+								alt="Sà lan tải trọng lớn di chuyển trên luồng vận tải (3)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Sà lan tải trọng lớn di chuyển trên luồng vận tải #3</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327521768_2483405159109767160_2483405159109767160_050ee5cd41c6b5fd35aa1a9cb7b407cf.jpg"
+								alt="Kết nối luồng tuyến đường thủy tới các khu sản xuất (4)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Kết nối luồng tuyến đường thủy tới các khu sản xuất #4</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327521789_2483405159109767160_2483405159109767160_d3e83b473f8a0582d24836c7ba475ad3.jpg"
+								alt="Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng (5)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng #5</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327521810_2483405159109767160_2483405159109767160_2e74243a9634ad71e380d9ba4713fa63.jpg"
+								alt="Đội sà lan Bình Khương hành trình trên tuyến sông lớn (6)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội sà lan Bình Khương hành trình trên tuyến sông lớn
+									#6</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327521832_2483405159109767160_2483405159109767160_e55bd1b977845dd591d81252ff6c9049.jpg"
+								alt="Bốc xếp hàng rời và kiểm soát chất lượng tại cầu cảng (1)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Bốc xếp hàng rời và kiểm soát chất lượng tại cầu cảng
+									#1</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327521853_2483405159109767160_2483405159109767160_097c2bdfa569df346330dfb246feda0f.jpg"
+								alt="Vận chuyển hàng hóa đường thủy nội địa an toàn (7)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Vận chuyển hàng hóa đường thủy nội địa an toàn #7</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327521875_2483405159109767160_2483405159109767160_3fb62545702f50599cc7238e9a2611bc.jpg"
+								alt="Sà lan tải trọng lớn di chuyển trên luồng vận tải (8)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Sà lan tải trọng lớn di chuyển trên luồng vận tải #8</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327521897_2483405159109767160_2483405159109767160_7e473005e550f1899dde4a6a9fc97630.jpg"
+								alt="Kết nối luồng tuyến đường thủy tới các khu sản xuất (9)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Kết nối luồng tuyến đường thủy tới các khu sản xuất #9</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327521919_2483405159109767160_2483405159109767160_926bd134cdc8ef9a8913f0099de7089b.jpg"
+								alt="Phối hợp nhịp nhàng giữa sà lan và thiết bị cảng biển (2)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Phối hợp nhịp nhàng giữa sà lan và thiết bị cảng biển
+									#2</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327521940_2483405159109767160_2483405159109767160_f77d89ff749542ad613b8fb26f0d9d34.jpg"
+								alt="Cập cầu cảng tiếp nhận hàng hóa quy mô lớn (3)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Cập cầu cảng tiếp nhận hàng hóa quy mô lớn #3</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327521962_2483405159109767160_2483405159109767160_7f05903c8dd9ff65c5ce8956129f3b2b.jpg"
+								alt="Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng (10)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng #10</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327521985_2483405159109767160_2483405159109767160_9b8c4df88d913f6d87e375c6c9b12734.jpg"
+								alt="Hạ tầng bến bãi và quy trình giao nhận chuyên nghiệp (4)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Hạ tầng bến bãi và quy trình giao nhận chuyên nghiệp #4</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327522007_2483405159109767160_2483405159109767160_aa7fbe7cb771483399988f9565387821.jpg"
+								alt="Đội sà lan Bình Khương hành trình trên tuyến sông lớn (11)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội sà lan Bình Khương hành trình trên tuyến sông lớn
+									#11</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327522029_2483405159109767160_2483405159109767160_56394e1014d458c678cbc752b6ef14a8.jpg"
+								alt="Vận chuyển hàng hóa đường thủy nội địa an toàn (12)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Vận chuyển hàng hóa đường thủy nội địa an toàn #12</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327522052_2483405159109767160_2483405159109767160_a282b13bbf956b9735016125e640c4cb.jpg"
+								alt="Sà lan tải trọng lớn di chuyển trên luồng vận tải (13)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Sà lan tải trọng lớn di chuyển trên luồng vận tải #13</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327522074_2483405159109767160_2483405159109767160_1847733b5b59eb473cd0dc4a95b3082c.jpg"
+								alt="Kết nối luồng tuyến đường thủy tới các khu sản xuất (14)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Kết nối luồng tuyến đường thủy tới các khu sản xuất #14</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327522097_2483405159109767160_2483405159109767160_41cfe192253a57caa1e31a29deda57a1.jpg"
+								alt="Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng (15)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng #15</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327522119_2483405159109767160_2483405159109767160_65141c385cfb634ab6c8336bc3123327.jpg"
+								alt="Đội sà lan Bình Khương hành trình trên tuyến sông lớn (16)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội sà lan Bình Khương hành trình trên tuyến sông lớn
+									#16</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327522141_2483405159109767160_2483405159109767160_6f717b97df1ddffceb65a9ca469ae3aa.jpg"
+								alt="Vận chuyển hàng hóa đường thủy nội địa an toàn (17)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Vận chuyển hàng hóa đường thủy nội địa an toàn #17</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327522163_2483405159109767160_2483405159109767160_6db06cacd57400c6b76b37aa8732ac5f.jpg"
+								alt="Sà lan tải trọng lớn di chuyển trên luồng vận tải (18)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Sà lan tải trọng lớn di chuyển trên luồng vận tải #18</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327522185_2483405159109767160_2483405159109767160_47a4802448302270666fa7f32f49a10e.jpg"
+								alt="Kết nối luồng tuyến đường thủy tới các khu sản xuất (19)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Kết nối luồng tuyến đường thủy tới các khu sản xuất #19</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327522207_2483405159109767160_2483405159109767160_8a43f1a6ced434aa2bbb7dadfcbb33a0.jpg"
+								alt="Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng (20)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng #20</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327522229_2483405159109767160_2483405159109767160_1afea856e3a6277b3b6755e0f888a40d.jpg"
+								alt="Kiểm soát an toàn hàng hải và bảo quản hàng hóa nguyên vẹn (5)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Kiểm soát an toàn hàng hải và bảo quản hàng hóa nguyên vẹn
+									#5</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327522251_2483405159109767160_2483405159109767160_b9f0c165534c2c95203701f728151787.jpg"
+								alt="Bốc xếp hàng rời và kiểm soát chất lượng tại cầu cảng (6)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Bốc xếp hàng rời và kiểm soát chất lượng tại cầu cảng
+									#6</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327522277_2483405159109767160_2483405159109767160_d78ad473ae8e1acf01ec7becb80843c2.jpg"
+								alt="Phối hợp nhịp nhàng giữa sà lan và thiết bị cảng biển (7)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Phối hợp nhịp nhàng giữa sà lan và thiết bị cảng biển
+									#7</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327522300_2483405159109767160_2483405159109767160_104528dc344d0887bdd1dd3c6c7b4214.jpg"
+								alt="Cập cầu cảng tiếp nhận hàng hóa quy mô lớn (8)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Cập cầu cảng tiếp nhận hàng hóa quy mô lớn #8</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327522322_2483405159109767160_2483405159109767160_1edbe73c4777cc59c2474173b31dc850.jpg"
+								alt="Hạ tầng bến bãi và quy trình giao nhận chuyên nghiệp (9)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Hạ tầng bến bãi và quy trình giao nhận chuyên nghiệp #9</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327522344_2483405159109767160_2483405159109767160_7e2195b9646772748d05e714889e8de7.jpg"
+								alt="Kiểm soát an toàn hàng hải và bảo quản hàng hóa nguyên vẹn (10)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Kiểm soát an toàn hàng hải và bảo quản hàng hóa nguyên vẹn
+									#10</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327522365_2483405159109767160_2483405159109767160_23db7b2be578b3972233a09df2ab63c2.jpg"
+								alt="Bốc xếp hàng rời và kiểm soát chất lượng tại cầu cảng (11)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Bốc xếp hàng rời và kiểm soát chất lượng tại cầu cảng
+									#11</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327522390_2483405159109767160_2483405159109767160_1f1c620f1ff4a2668ea50febff37194f.jpg"
+								alt="Phối hợp nhịp nhàng giữa sà lan và thiết bị cảng biển (12)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Phối hợp nhịp nhàng giữa sà lan và thiết bị cảng biển
+									#12</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327522413_2483405159109767160_2483405159109767160_994c6fb0ec7429770a21ecba2eb675c9.jpg"
+								alt="Cập cầu cảng tiếp nhận hàng hóa quy mô lớn (13)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Cập cầu cảng tiếp nhận hàng hóa quy mô lớn #13</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327522435_2483405159109767160_2483405159109767160_857c1964210bb60ed7d6b920f8b5142d.jpg"
+								alt="Hạ tầng bến bãi và quy trình giao nhận chuyên nghiệp (14)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Hạ tầng bến bãi và quy trình giao nhận chuyên nghiệp
+									#14</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327522457_2483405159109767160_2483405159109767160_bc16e5ed7162aae024f97f5bfc79f023.jpg"
+								alt="Kiểm soát an toàn hàng hải và bảo quản hàng hóa nguyên vẹn (15)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Kiểm soát an toàn hàng hải và bảo quản hàng hóa nguyên vẹn
+									#15</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327522479_2483405159109767160_2483405159109767160_c567bee059aa920118e3c7aa62910ad9.jpg"
+								alt="Đội sà lan Bình Khương hành trình trên tuyến sông lớn (21)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội sà lan Bình Khương hành trình trên tuyến sông lớn
+									#21</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327522500_2483405159109767160_2483405159109767160_7c82964c0b9b6d27c89dfb65132fd0e0.jpg"
+								alt="Vận chuyển hàng hóa đường thủy nội địa an toàn (22)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Vận chuyển hàng hóa đường thủy nội địa an toàn #22</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327522522_2483405159109767160_2483405159109767160_8eca6596f453cae5627249c674f0d5ba.jpg"
+								alt="Sà lan tải trọng lớn di chuyển trên luồng vận tải (23)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Sà lan tải trọng lớn di chuyển trên luồng vận tải #23</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327522551_2483405159109767160_2483405159109767160_d574b959a37f7b44e1f40dbd9dbca737.jpg"
+								alt="Kết nối luồng tuyến đường thủy tới các khu sản xuất (24)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Kết nối luồng tuyến đường thủy tới các khu sản xuất #24</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327522572_2483405159109767160_2483405159109767160_e64bc0deea90264dcb99de4f41ff3c19.jpg"
+								alt="Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng (25)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng #25</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327522595_2483405159109767160_2483405159109767160_9021d8d5b5d311d2dbcbedb5b8884ed7.jpg"
+								alt="Đội sà lan Bình Khương hành trình trên tuyến sông lớn (26)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội sà lan Bình Khương hành trình trên tuyến sông lớn
+									#26</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327522617_2483405159109767160_2483405159109767160_5dcf8f718251bf99abdeb317e8b8f934.jpg"
+								alt="Vận chuyển hàng hóa đường thủy nội địa an toàn (27)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Vận chuyển hàng hóa đường thủy nội địa an toàn #27</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327522639_2483405159109767160_2483405159109767160_efb7be2476039eec97ef8b23bfef88d7.jpg"
+								alt="Bốc xếp hàng rời và kiểm soát chất lượng tại cầu cảng (16)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Bốc xếp hàng rời và kiểm soát chất lượng tại cầu cảng
+									#16</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327522662_2483405159109767160_2483405159109767160_4c1622eb31c50eaf82d19a2a6f2dd8d8.jpg"
+								alt="Phối hợp nhịp nhàng giữa sà lan và thiết bị cảng biển (17)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Phối hợp nhịp nhàng giữa sà lan và thiết bị cảng biển
+									#17</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327522686_2483405159109767160_2483405159109767160_745f9a378e0386800cb2c12ee9982f8f.jpg"
+								alt="Sà lan tải trọng lớn di chuyển trên luồng vận tải (28)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Sà lan tải trọng lớn di chuyển trên luồng vận tải #28</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797327522709_2483405159109767160_2483405159109767160_6bccf3d1835d43bddb0ec94852139f22.jpg"
+								alt="Kết nối luồng tuyến đường thủy tới các khu sản xuất (29)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Kết nối luồng tuyến đường thủy tới các khu sản xuất #29</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="fleet"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797327522731_2483405159109767160_2483405159109767160_0bca323807a49dc58d949235a3ce937f.jpg"
+								alt="Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng (30)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Đội sà lan</span>
+								<span class="gallery-item__title"
+									>Đội tàu mới hiện đại đảm bảo tiến độ hợp đồng #30</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797327522754_2483405159109767160_2483405159109767160_f18f44fd88b26dcd993b12403ff372d8.jpg"
+								alt="Cập cầu cảng tiếp nhận hàng hóa quy mô lớn (18)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Cập cầu cảng tiếp nhận hàng hóa quy mô lớn #18</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797327522775_2483405159109767160_2483405159109767160_eb840f8c42ac2b3b56fd31ea7fa555a3.jpg"
+								alt="Hạ tầng bến bãi và quy trình giao nhận chuyên nghiệp (19)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Hạ tầng bến bãi và quy trình giao nhận chuyên nghiệp
+									#19</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797335919917_2483405159109767160_2483405159109767160_612b2e2dc0ae4d8e1bb4c6f65e03e473.jpg"
+								alt="Kiểm soát an toàn hàng hải và bảo quản hàng hóa nguyên vẹn (20)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Kiểm soát an toàn hàng hải và bảo quản hàng hóa nguyên vẹn
+									#20</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797335919939_2483405159109767160_2483405159109767160_5181c1710de24278b454041c9c1f9cb0.jpg"
+								alt="Bốc xếp hàng rời và kiểm soát chất lượng tại cầu cảng (21)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Bốc xếp hàng rời và kiểm soát chất lượng tại cầu cảng
+									#21</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 0ms"
+						>
+							<img
+								src="images/1797335919961_2483405159109767160_2483405159109767160_7fd39595009e00a17c189f3538e9dfdb.jpg"
+								alt="Phối hợp nhịp nhàng giữa sà lan và thiết bị cảng biển (22)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Phối hợp nhịp nhàng giữa sà lan và thiết bị cảng biển
+									#22</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 55ms"
+						>
+							<img
+								src="images/1797335919990_2483405159109767160_2483405159109767160_3e991e5f3e29765b2a02d26103805156.jpg"
+								alt="Cập cầu cảng tiếp nhận hàng hóa quy mô lớn (23)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Cập cầu cảng tiếp nhận hàng hóa quy mô lớn #23</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 110ms"
+						>
+							<img
+								src="images/1797335920013_2483405159109767160_2483405159109767160_8e54b6fd2cb0e25c378b17e6c134aa7f.jpg"
+								alt="Hạ tầng bến bãi và quy trình giao nhận chuyên nghiệp (24)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Hạ tầng bến bãi và quy trình giao nhận chuyên nghiệp
+									#24</span
+								>
+							</figcaption>
+						</figure>
+
+						<figure
+							class="gallery-item"
+							data-category="port"
+							data-reveal="zoom"
+							style="--reveal-delay: 165ms"
+						>
+							<img
+								src="images/1797335920035_2483405159109767160_2483405159109767160_a9d3d14ace3c6bcc66ce6b28111b3eaf.jpg"
+								alt="Kiểm soát an toàn hàng hải và bảo quản hàng hóa nguyên vẹn (25)"
+								loading="lazy"
+							/>
+							<figcaption class="gallery-item__caption">
+								<span class="gallery-item__cat">Cảng biển & Xếp dỡ</span>
+								<span class="gallery-item__title"
+									>Kiểm soát an toàn hàng hải và bảo quản hàng hóa nguyên vẹn
+									#25</span
+								>
+							</figcaption>
+						</figure>
+					</div>
+				</div>
+			</section>
+
+			<!-- BOTTOM CTA STRIP -->
+			<section class="cta-strip">
+				<div class="container cta-strip__inner">
+					<div>
+						<h2>Cần báo giá vận tải thủy nội địa hoặc tuyến Campuchia?</h2>
+						<p>
+							Liên hệ ngay bộ phận điều hành Bình Khương để được tư vấn phương
+							án sà lan 500 – 3.000 tấn và đội xe phù hợp.
+						</p>
+					</div>
+					<div class="cta-strip__actions">
+						<a href="index.html#lien-he" class="btn btn--accent"
+							>Gửi yêu cầu báo giá</a
+						>
+						<a href="tel:02862699776" class="btn btn--outline-white"
+							>Gọi Hotline: (0286) 269 9776</a
+						>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- FOOTER -->
+		<footer class="site-footer">
+			<div class="container">
+				<div class="footer-grid">
+					<div>
+						<a href="index.html" class="brand-link">
+							<svg
+								class="brand-mark"
+								viewBox="0 0 64 56"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+								aria-hidden="true"
+							>
+								<rect width="64" height="56" rx="10" fill="#FFFFFF" />
+								<path
+									d="M12 13C21 15 26 11 32 16C35 19 35 25 30 28C36 30 37 38 30 43C24 47 16 44 11 45C17 40 24 41 27 37C30 33 27 29 22 29H15V24H23C27 24 29 21 26 18C23 16 17 17 12 13Z"
+									fill="#007A3D"
+								/>
+								<path
+									d="M12 13C20 14 25 11 31 15L26 19C22 17 17 17 12 13Z"
+									fill="#C81E24"
+								/>
+								<path
+									d="M35 27C41 20 47 14 54 12C49 18 45 23 40 28C45 33 49 38 55 44C47 43 41 37 35 30V27Z"
+									fill="#007A3D"
+								/>
+								<path
+									d="M39 28C44 33 49 38 55 44C48 43 42 38 37 31L39 28Z"
+									fill="#C81E24"
+								/>
+							</svg>
+							<div class="brand-text">
+								<span class="brand-name" style="color: #ffffff"
+									>CÔNG TY TNHH BÌNH KHƯƠNG</span
+								>
+								<span class="brand-sub" style="color: #86efac"
+									>BINH KHUONG CO.,LTD</span
+								>
+							</div>
+						</a>
+						<p class="footer-desc">
+							Đơn vị chuyên vận tải đường thủy nội địa và Campuchia với hơn 14
+							năm kinh nghiệm, đạt chuẩn quản lý chất lượng ISO 9001:2015.
+						</p>
+						<span class="footer-tax">MST: 0309234250 • ISO 9001:2015</span>
+					</div>
+
+					<div>
+						<h4 class="footer-title">Điều hướng</h4>
+						<ul class="footer-links">
+							<li><a href="index.html">Trang chủ</a></li>
+							<li><a href="index.html#dich-vu">Dịch vụ cốt lõi</a></li>
+							<li><a href="thu-vien.html">Thư viện Ảnh &amp; Video</a></li>
+							<li>
+								<a href="index.html#nang-luc">Năng lực &amp; Tài chính</a>
+							</li>
+							<li><a href="index.html#khach-hang">Khách hàng tiêu biểu</a></li>
+						</ul>
+					</div>
+
+					<div>
+						<h4 class="footer-title">Danh mục thư viện</h4>
+						<ul class="footer-links">
+							<li><a href="#video-thuc-te">Video tuyến Campuchia</a></li>
+							<li>
+								<a href="#hinh-anh-thuc-te" data-filter-link="cambodia"
+									>Tàu tại Campuchia (<span data-count-value="cambodia">0</span
+									>)</a
+								>
+							</li>
+							<li>
+								<a href="#hinh-anh-thuc-te" data-filter-link="trucks"
+									>Đội xe vận tải đa phương thức (<span
+										data-count-value="trucks"
+										>0</span
+									>)</a
+								>
+							</li>
+							<li>
+								<a href="#hinh-anh-thuc-te">Đội sà lan &amp; Cảng biển</a>
+							</li>
+						</ul>
+					</div>
+
+					<div>
+						<h4 class="footer-title">Thông tin liên hệ</h4>
+						<ul class="footer-links">
+							<li>110/76 Bà Hom, Phường 13, Quận 6, TP. Hồ Chí Minh</li>
+							<li>
+								SĐT:
+								<a href="tel:02862699776" style="color: #fff; font-weight: 700"
+									>(0286) 269 9776</a
+								>
+							</li>
+							<li>
+								Email:
+								<a href="mailto:binhkhuongcompany@gmail.com"
+									>binhkhuongcompany@gmail.com</a
+								>
+							</li>
+							<li>Hoạt động: Vận hành sà lan 24/7</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="footer-bottom">
+					<span
+						>© 2026 Công ty TNHH Bình Khương (BINH KHUONG CO.,LTD). Bảo lưu mọi
+						quyền.</span
+					>
+					<span>Chứng nhận ISOCERT — VICAS 067-FSMS — ISO 9001:2015</span>
+				</div>
+			</div>
+		</footer>
+
+		<!-- FULLSCREEN LIGHTBOX -->
+		<div
+			class="lightbox"
+			id="lightbox"
+			role="dialog"
+			aria-modal="true"
+			aria-label="Xem ảnh phóng to"
+		>
+			<button
+				type="button"
+				class="lightbox-close"
+				id="lightboxClose"
+				aria-label="Đóng"
+			>
+				×
+			</button>
+			<button
+				type="button"
+				class="lightbox-nav lightbox-prev"
+				id="lightboxPrev"
+				aria-label="Ảnh trước"
+			>
+				‹
+			</button>
+			<div class="lightbox-dialog">
+				<img src="" alt="" class="lightbox-img" id="lightboxImg" />
+				<div class="lightbox-meta" id="lightboxMeta"></div>
+			</div>
+			<button
+				type="button"
+				class="lightbox-nav lightbox-next"
+				id="lightboxNext"
+				aria-label="Ảnh tiếp theo"
+			>
+				›
+			</button>
+		</div>
+
+		<!-- FLOATING QUICK ACTIONS -->
+		<div class="floating-actions">
+			<a
+				href="tel:02862699776"
+				class="fab-btn fab-btn--call"
+				aria-label="Gọi Hotline Bình Khương"
+				title="Gọi Hotline (0286) 269 9776"
+			>
+				<svg
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path
+						d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+					/>
+				</svg>
+			</a>
+			<a
+				href="#top"
+				class="fab-btn fab-btn--top"
+				id="backToTopBtn"
+				aria-label="Lên đầu trang"
+				title="Lên đầu trang"
+			>
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.4"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<polyline points="18 15 12 9 6 15" />
+				</svg>
+			</a>
+		</div>
+
+		<script>
+			(function () {
+				const prefersReducedMotion = window.matchMedia(
+					"(prefers-reduced-motion: reduce)",
+				).matches;
+				const siteHeader = document.getElementById("siteHeader");
+				const scrollProgress = document.getElementById("scrollProgress");
+				const backToTopBtn = document.getElementById("backToTopBtn");
+				let ticking = false;
+
+				function onScroll() {
+					const y = window.scrollY;
+					const h = document.documentElement.scrollHeight - window.innerHeight;
+					siteHeader.classList.toggle("is-scrolled", y > 12);
+					if (scrollProgress)
+						scrollProgress.style.transform = `scaleX(${h > 0 ? Math.min(Math.max(y / h, 0), 1) : 0})`;
+					if (backToTopBtn) backToTopBtn.classList.toggle("is-shown", y > 360);
+					ticking = false;
+				}
+				window.addEventListener(
+					"scroll",
+					() => {
+						if (!ticking) {
+							requestAnimationFrame(onScroll);
+							ticking = true;
+						}
+					},
+					{ passive: true },
+				);
+				onScroll();
+
+				// Mobile drawer
+				const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+				const mobileDrawer = document.getElementById("mobileDrawer");
+				mobileMenuBtn.addEventListener("click", () => {
+					const open = mobileDrawer.classList.toggle("is-open");
+					mobileMenuBtn.setAttribute("aria-expanded", String(open));
+				});
+				mobileDrawer.querySelectorAll("a").forEach((a) => {
+					a.addEventListener("click", () => {
+						mobileDrawer.classList.remove("is-open");
+						mobileMenuBtn.setAttribute("aria-expanded", "false");
+					});
+				});
+
+				// Scroll reveal
+				const revealNodes = document.querySelectorAll("[data-reveal]");
+				if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+					revealNodes.forEach((n) => n.classList.add("is-revealed"));
+				} else {
+					const obs = new IntersectionObserver(
+						(entries, o) => {
+							entries.forEach((e) => {
+								if (e.isIntersecting) {
+									e.target.classList.add("is-revealed");
+									o.unobserve(e.target);
+								}
+							});
+						},
+						{ threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
+					);
+					revealNodes.forEach((n) => obs.observe(n));
+				}
+
+				// Dynamic Category Count, Live Filter, Broken-Image Guard & Delegated Lightbox
+				const galleryGrid = document.getElementById("galleryGrid");
+				const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+				const countLabel = document.getElementById("galleryVisibleCount");
+				let currentFilter = "all";
+
+				function getValidGalleryItems() {
+					if (!galleryGrid) return [];
+					return Array.from(
+						galleryGrid.querySelectorAll(".gallery-item"),
+					).filter((item) => {
+						const img = item.querySelector("img");
+						const src = img ? (img.getAttribute("src") || "").trim() : "";
+						return Boolean(src) && item.dataset.broken !== "true";
+					});
+				}
+
+				function updateEmptyState(visibleCount) {
+					if (!galleryGrid) return;
+					let emptyEl = galleryGrid.querySelector(".gallery-empty");
+					if (visibleCount === 0) {
+						if (!emptyEl) {
+							emptyEl = document.createElement("div");
+							emptyEl.className = "gallery-empty";
+							emptyEl.textContent = "Chưa có hình ảnh nào trong danh mục này.";
+							galleryGrid.appendChild(emptyEl);
+						}
+					} else if (emptyEl) {
+						emptyEl.remove();
+					}
+				}
+
+				function syncMediaCounts() {
+					const validItems = getValidGalleryItems();
+					const countsByCategory = { all: validItems.length };
+
+					validItems.forEach((item) => {
+						const cat = item.dataset.category || "";
+						if (cat) {
+							countsByCategory[cat] = (countsByCategory[cat] || 0) + 1;
+						}
+					});
+
+					document.querySelectorAll("[data-count-value]").forEach((el) => {
+						const cat = el.dataset.countValue || "all";
+						el.textContent = String(countsByCategory[cat] || 0);
+					});
+
+					const validVideos = Array.from(
+						document.querySelectorAll("#video-thuc-te video"),
+					).filter((video) => {
+						const directSrc = (video.getAttribute("src") || "").trim();
+						const sourceEl = video.querySelector("source[src]");
+						const nestedSrc = sourceEl
+							? (sourceEl.getAttribute("src") || "").trim()
+							: "";
+						return Boolean(directSrc || nestedSrc);
+					}).length;
+
+					document.querySelectorAll("[data-video-count]").forEach((el) => {
+						el.textContent = String(validVideos);
+					});
+
+					const visibleCount = validItems.filter(
+						(item) =>
+							currentFilter === "all" ||
+							item.dataset.category === currentFilter,
+					).length;
+
+					if (countLabel) {
+						countLabel.textContent = `Đang hiển thị: ${visibleCount} hình ảnh`;
+					}
+					updateEmptyState(visibleCount);
+				}
+
+				function applyFilter(cat, animate = true) {
+					currentFilter = cat || "all";
+					filterBtns.forEach((b) =>
+						b.classList.toggle("is-active", b.dataset.filter === currentFilter),
+					);
+
+					const validItems = getValidGalleryItems();
+					let visibleOrder = 0;
+
+					validItems.forEach((item) => {
+						const show =
+							currentFilter === "all" ||
+							item.dataset.category === currentFilter;
+						item.classList.toggle("is-hidden", !show);
+						item.classList.remove("is-filter-enter");
+						if (show) {
+							item.classList.add("is-revealed");
+							if (animate && !prefersReducedMotion) {
+								void item.offsetWidth;
+								item.style.animationDelay = `${(visibleOrder % 4) * 45}ms`;
+								item.classList.add("is-filter-enter");
+							}
+							visibleOrder++;
+						}
+					});
+
+					syncMediaCounts();
+				}
+
+				function bindImageHealthCheck(item) {
+					const img = item.querySelector("img");
+					if (!img || img.dataset.healthBound === "1") return;
+					img.dataset.healthBound = "1";
+
+					const markBroken = () => {
+						if (item.dataset.broken === "true") return;
+						item.dataset.broken = "true";
+						item.classList.add("is-broken");
+						syncMediaCounts();
+					};
+
+					const markHealthy = () => {
+						if (item.dataset.broken === "true") {
+							delete item.dataset.broken;
+							item.classList.remove("is-broken");
+							applyFilter(currentFilter, false);
+						}
+					};
+
+					img.addEventListener("error", markBroken);
+					img.addEventListener("load", markHealthy);
+
+					if (img.complete && img.naturalWidth === 0) {
+						markBroken();
+					}
+				}
+
+				if (galleryGrid) {
+					galleryGrid
+						.querySelectorAll(".gallery-item")
+						.forEach(bindImageHealthCheck);
+
+					// Auto-sync counts whenever gallery items are added, removed, or edited in DOM
+					const galleryMutationObserver = new MutationObserver(() => {
+						galleryGrid
+							.querySelectorAll(".gallery-item")
+							.forEach(bindImageHealthCheck);
+						applyFilter(currentFilter, false);
+					});
+					galleryMutationObserver.observe(galleryGrid, {
+						childList: true,
+						subtree: true,
+						attributes: true,
+						attributeFilter: ["data-category", "src"],
+					});
+				}
+
+				filterBtns.forEach((btn) => {
+					btn.addEventListener("click", () => {
+						applyFilter(btn.dataset.filter, true);
+					});
+				});
+
+				document.querySelectorAll("[data-filter-link]").forEach((link) => {
+					link.addEventListener("click", () => {
+						applyFilter(link.dataset.filterLink, true);
+					});
+				});
+
+				syncMediaCounts();
+
+				// Fullscreen Lightbox with prev/next navigation (delegated for live DOM sync)
+				const lightbox = document.getElementById("lightbox");
+				const lightboxImg = document.getElementById("lightboxImg");
+				const lightboxMeta = document.getElementById("lightboxMeta");
+				const lightboxClose = document.getElementById("lightboxClose");
+				const lightboxPrev = document.getElementById("lightboxPrev");
+				const lightboxNext = document.getElementById("lightboxNext");
+
+				let activeItems = [];
+				let currentIndex = 0;
+
+				function openLightbox(items, idx) {
+					if (!items || !items.length) return;
+					activeItems = items;
+					currentIndex = Math.max(0, Math.min(idx, items.length - 1));
+					renderLightbox();
+					lightbox.classList.add("is-open");
+					document.body.style.overflow = "hidden";
+				}
+
+				function renderLightbox() {
+					const cur = activeItems[currentIndex];
+					if (!cur) return;
+					lightboxImg.src = cur.src;
+					lightboxImg.alt = cur.title;
+					lightboxMeta.textContent = `[${cur.cat}] ${cur.title} (${currentIndex + 1} / ${activeItems.length})`;
+				}
+
+				function closeLightbox() {
+					lightbox.classList.remove("is-open");
+					document.body.style.overflow = "";
+				}
+
+				if (galleryGrid) {
+					galleryGrid.addEventListener("click", (e) => {
+						const item = e.target.closest(".gallery-item");
+						if (!item || item.dataset.broken === "true") return;
+						const visible = getValidGalleryItems()
+							.filter((el) => !el.classList.contains("is-hidden"))
+							.map((el) => ({
+								el,
+								src: el.querySelector("img").getAttribute("src"),
+								cat:
+									el.querySelector(".gallery-item__cat")?.textContent?.trim() ||
+									"",
+								title:
+									el
+										.querySelector(".gallery-item__title")
+										?.textContent?.trim() || "",
+							}));
+						const idx = visible.findIndex((x) => x.el === item);
+						openLightbox(visible, Math.max(idx, 0));
+					});
+				}
+
+				lightboxClose.addEventListener("click", (e) => {
+					e.stopPropagation();
+					closeLightbox();
+				});
+				lightbox.addEventListener("click", (e) => {
+					if (e.target === lightbox) closeLightbox();
+				});
+				lightboxPrev.addEventListener("click", (e) => {
+					e.stopPropagation();
+					if (activeItems.length <= 1) return;
+					currentIndex =
+						(currentIndex - 1 + activeItems.length) % activeItems.length;
+					renderLightbox();
+				});
+				lightboxNext.addEventListener("click", (e) => {
+					e.stopPropagation();
+					if (activeItems.length <= 1) return;
+					currentIndex = (currentIndex + 1) % activeItems.length;
+					renderLightbox();
+				});
+				document.addEventListener("keydown", (e) => {
+					if (!lightbox.classList.contains("is-open")) return;
+					if (e.key === "Escape") closeLightbox();
+					if (e.key === "ArrowLeft") lightboxPrev.click();
+					if (e.key === "ArrowRight") lightboxNext.click();
+				});
+			})();
+		</script>
+	</body>
+</html>
