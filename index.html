@@ -2405,7 +2405,9 @@
 					</div>
 				</div>
 				<div class="bk-preloader__brand">CÔNG TY TNHH BÌNH KHƯƠNG</div>
-				<div class="bk-preloader__sub">Vận tải thủy nội địa &amp; Campuchia</div>
+				<div class="bk-preloader__sub">
+					Vận tải thủy nội địa &amp; Campuchia
+				</div>
 				<div class="bk-preloader__bar" aria-hidden="true">
 					<div class="bk-preloader__bar-fill" id="bkPreloaderFill"></div>
 				</div>
@@ -2578,8 +2580,8 @@
 					</div>
 
 					<h1 class="hero-title hero-animate" style="--hero-delay: 160ms">
-						Công ty TNHH <span>Bình Khương</span> chuyên vận tải thủy nội địa
-						&amp; <span>Campuchia</span> uy tín hàng đầu
+						Công ty TNHH <span>Bình Khương</span> chuyên vận tải đường thủy,
+						đường bộ nội địa &amp; <span>Campuchia</span> uy tín hàng đầu
 					</h1>
 
 					<p class="hero-subtitle hero-animate" style="--hero-delay: 260ms">
@@ -3322,7 +3324,7 @@
 							style="--reveal-delay: 150ms"
 						>
 							<img
-								src="images/1797327522185_2483405159109767160_2483405159109767160_47a4802448302270666fa7f32f49a10e.jpg"
+								src="images/REPLACE2.jpg"
 								alt="Tàu vận tải đường thủy kết nối cảng biển"
 								loading="lazy"
 							/>
@@ -3341,7 +3343,7 @@
 							style="--reveal-delay: 225ms"
 						>
 							<img
-								src="images/1797327522052_2483405159109767160_2483405159109767160_a282b13bbf956b9735016125e640c4cb.jpg"
+								src="images/REPLACE3.jpg"
 								alt="Đội tàu vận tải trên mặt nước thoáng rộng"
 								loading="lazy"
 							/>
@@ -3399,7 +3401,7 @@
 							style="--reveal-delay: 150ms"
 						>
 							<img
-								src="images/1797327521940_2483405159109767160_2483405159109767160_f77d89ff749542ad613b8fb26f0d9d34.jpg"
+								src="images/REPLACE.jpg"
 								alt="Cập cảng giao nhận hàng hóa đường thủy"
 								loading="lazy"
 							/>
@@ -4092,8 +4094,8 @@
 									<circle cx="12" cy="10" r="3" />
 								</svg>
 								<span
-									><strong>Trụ sở:</strong> 110/76 Bà Hom, Phường 13, Quận 6,
-									TP. Hồ Chí Minh</span
+									><strong>Trụ sở:</strong> 110/76 Bà Hom, Phường Phú Lâm, TP.
+									Hồ Chí Minh</span
 								>
 							</li>
 							<li>
@@ -4276,7 +4278,7 @@
 					<div>
 						<h4 class="footer-title">Thông tin liên hệ</h4>
 						<ul class="footer-links">
-							<li>110/76 Bà Hom, Phường 13, Quận 6, TP. Hồ Chí Minh</li>
+							<li>110/76 Bà Hom, Phường Phú Lâm, TP. Hồ Chí Minh</li>
 							<li>
 								SĐT:
 								<a href="tel:02862699776" style="color: #fff; font-weight: 700"
@@ -4752,7 +4754,9 @@
 				});
 
 				// 8b. Dynamic playlist summary label (auto-updates if thumbs are added/removed)
-				const playlistSummaryEl = document.querySelector("[data-playlist-summary]");
+				const playlistSummaryEl = document.querySelector(
+					"[data-playlist-summary]",
+				);
 				if (playlistSummaryEl) {
 					const videoThumbs = playlistThumbs.filter(
 						(b) => b.dataset.type === "video" && (b.dataset.video || "").trim(),
@@ -4770,18 +4774,20 @@
 				// 9. Dynamic Filterable Photo Gallery (auto-counts + MutationObserver + broken-image guard) + Lightbox
 				const galleryGrid = document.getElementById("galleryGrid");
 				const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
-				const galleryCountLabel = document.getElementById("galleryVisibleCount");
+				const galleryCountLabel = document.getElementById(
+					"galleryVisibleCount",
+				);
 				let currentFilter = "all";
 
 				function getValidGalleryItems() {
 					if (!galleryGrid) return [];
-					return Array.from(galleryGrid.querySelectorAll(".gallery-item")).filter(
-						(item) => {
-							const img = item.querySelector("img");
-							const src = img ? (img.getAttribute("src") || "").trim() : "";
-							return Boolean(src) && item.dataset.broken !== "true";
-						},
-					);
+					return Array.from(
+						galleryGrid.querySelectorAll(".gallery-item"),
+					).filter((item) => {
+						const img = item.querySelector("img");
+						const src = img ? (img.getAttribute("src") || "").trim() : "";
+						return Boolean(src) && item.dataset.broken !== "true";
+					});
 				}
 
 				function updateGalleryEmptyState(visibleCount) {
@@ -4985,7 +4991,10 @@
 								el,
 								type: "image",
 								src: el.querySelector("img").getAttribute("src"),
-								title: el.querySelector(".gallery-item__title")?.textContent?.trim() || "",
+								title:
+									el
+										.querySelector(".gallery-item__title")
+										?.textContent?.trim() || "",
 							}));
 						const clickedIndex = visibleItems.findIndex((x) => x.el === item);
 						openLightbox(visibleItems, Math.max(clickedIndex, 0), {
