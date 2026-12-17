@@ -1,0 +1,8 @@
+*.pdf
+app.py
+Dockerfile
+requirements.txt
+index-clone.html
+.env
+.dockerignore
+.gitignore
