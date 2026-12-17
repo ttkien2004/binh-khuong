@@ -1,31 +1,96 @@
 /**
  * Binh Khuong Co., Ltd. — Unified Gallery & Featured Showcase Studio (Cloudflare R2 / AWS S3)
- * - On index.html (editable):
- *     1) Featured Showcase: 1 uploadable Video slot + 3 uploadable Featured Image slots (upload, preview, edit, replace, delete).
- *     2) Gallery Grid: inline empty upload card per category, "Tất cả" auto-aggregates, per-card "Sửa" modal, compact "Bố cục" panel.
- * - On thu-vien.html (read-only):
- *     Displays the exact synced gallery & featured video uploaded from index.html without upload/edit controls.
+ *
+ * Dual-domain deployment architecture:
+ * - Admin subdomain (e.g. admin.tenmien.vn, localhost, 127.0.0.1):
+ *     Connects to Python Flask backend (/api/gallery/*) for uploading, editing, reordering & deleting media on R2/S3.
+ * - Main public domain (e.g. tenmien.vn, www.tenmien.vn on Cloudflare Pages):
+ *     Automatically switches to read-only visitor mode and fetches gallery-layout.json directly from Cloudflare R2 public URL.
  */
 (function () {
 	"use strict";
+
+	// =========================================================================
+	// CẤU HÌNH TRIỂN KHAI (Cập nhật 2 dòng dưới sau khi gắn tên miền & R2)
+	// =========================================================================
+	const DEFAULT_CONFIG = {
+		// URL công khai của file gallery-layout.json trên Cloudflare R2 (dành cho End-user đọc trực tiếp)
+		// Ví dụ: "https://media.binhkhuong.com/binhkhuong/gallery/gallery-layout.json"
+		manifestUrl: "https://media.binhkhuong.com/binhkhuong/gallery/gallery-layout.json",
+
+		// URL gốc công khai của R2 bucket (tùy chọn — mặc định tự suy ra từ manifestUrl)
+		// Ví dụ: "https://media.binhkhuong.vn"
+		mediaBaseUrl: "",
+
+		// Danh sách domain được phép bật chế độ Admin chỉnh sửa.
+		// Mọi domain khác (như binhkhuong.vn, www.binhkhuong.vn) sẽ tự động chuyển sang chế độ End-user (chỉ xem).
+		adminHosts: ["localhost", "127.0.0.1", "admin.binhkhuong.com"],
+	};
 
 	const mountNode = document.getElementById("galleryStudioMount");
 	const galleryGrid = document.getElementById("galleryGrid");
 	if (!mountNode || !galleryGrid) return;
 
+	const USER_CONFIG =
+		typeof window.BK_GALLERY_CONFIG === "object" && window.BK_GALLERY_CONFIG
+			? window.BK_GALLERY_CONFIG
+			: {};
+
 	const PAGE_NAME = mountNode.dataset.page || "index";
+
+	const ADMIN_HOSTS = (
+		mountNode.dataset.adminHosts
+			? mountNode.dataset.adminHosts.split(",").map((h) => h.trim().toLowerCase())
+			: Array.isArray(USER_CONFIG.adminHosts)
+				? USER_CONFIG.adminHosts.map((h) => String(h).trim().toLowerCase())
+				: DEFAULT_CONFIG.adminHosts
+	).filter(Boolean);
+
+	const CURRENT_HOST = (window.location.hostname || "").toLowerCase();
+	const IS_LOCAL_FILE = window.location.protocol === "file:";
+	const IS_ADMIN_HOST =
+		IS_LOCAL_FILE ||
+		ADMIN_HOSTS.includes(CURRENT_HOST) ||
+		CURRENT_HOST.startsWith("admin.");
+
 	const IS_READONLY =
-		mountNode.dataset.readonly === "true" || PAGE_NAME !== "index";
+		mountNode.dataset.readonly === "true" ||
+		window.BK_GALLERY_READONLY === true ||
+		PAGE_NAME !== "index" ||
+		!IS_ADMIN_HOST;
+
+	const MANIFEST_URL = (
+		mountNode.dataset.manifestUrl ||
+		window.BK_GALLERY_MANIFEST_URL ||
+		USER_CONFIG.manifestUrl ||
+		DEFAULT_CONFIG.manifestUrl ||
+		""
+	).trim();
+
+	const MEDIA_BASE_URL = (
+		mountNode.dataset.mediaBaseUrl ||
+		USER_CONFIG.mediaBaseUrl ||
+		DEFAULT_CONFIG.mediaBaseUrl ||
+		(function () {
+			if (!MANIFEST_URL) return "";
+			try {
+				return new URL(MANIFEST_URL).origin;
+			} catch (e) {
+				return "";
+			}
+		})()
+	)
+		.trim()
+		.replace(/\/+$/, "");
 
 	const API_BASE =
 		typeof window.BK_GALLERY_API_BASE === "string"
 			? window.BK_GALLERY_API_BASE.replace(/\/+$/, "")
-			: window.location.protocol === "file:"
+			: IS_LOCAL_FILE
 				? "http://127.0.0.1:5000"
 				: "";
 
 	const STORAGE_TOKEN_KEY = "bk_gallery_admin_token";
-	// Shared local fallback key so index.html and thu-vien.html stay synced even offline
 	const LOCAL_FALLBACK_KEY = "bk_gallery_canonical_v3";
 
 	const CATEGORY_MAP = {
@@ -178,7 +243,7 @@
 				}
 			}
 
-			/* Featured Showcase Uploadable Stage & Thumbs */
+			/* Featured Showcase Stage & Thumbs */
 			.showcase-stage video.featured-video-preview {
 				width: 100%;
 				height: 100%;
@@ -197,7 +262,12 @@
 				transition: border-color var(--bk-transition), background-color var(--bk-transition);
 			}
 
-			.showcase-stage.is-empty-slot:hover,
+			.showcase-stage.is-empty-slot.is-readonly-empty {
+				cursor: default;
+				border-style: solid;
+			}
+
+			.showcase-stage.is-empty-slot:not(.is-readonly-empty):hover,
 			.showcase-stage.is-dragover {
 				border-color: var(--bk-green-primary);
 				background: #dcfce7;
@@ -306,7 +376,7 @@
 				max-width: 420px;
 			}
 
-			/* Empty Upload Card Slot (lives inside each category grid on index.html) */
+			/* Empty Upload Card Slot (Admin mode only) */
 			.gallery-upload-slot {
 				position: relative;
 				aspect-ratio: 4 / 3;
@@ -382,7 +452,7 @@
 				animation: bkUploadSpin 0.8s linear infinite;
 			}
 
-			/* Empty state for "Tất cả" tab or read-only thu-vien */
+			/* Empty state container */
 			.bk-all-empty {
 				grid-column: 1 / -1;
 				padding: 44px 24px;
@@ -430,7 +500,7 @@
 				transform: translateY(-1px);
 			}
 
-			/* Per-card Edit Trigger Button on each uploaded photo (index.html only) */
+			/* Per-card Edit Trigger Button (Admin mode only) */
 			.bk-card-edit-btn {
 				position: absolute;
 				top: 10px;
@@ -497,7 +567,7 @@
 				outline-offset: 2px;
 			}
 
-			/* Compact Layout Control Button in Toolbar (index.html only) */
+			/* Compact Layout Control Button in Toolbar (Admin mode only) */
 			.bk-toolbar-right {
 				display: inline-flex;
 				align-items: center;
@@ -855,7 +925,7 @@
 	}
 
 	// =========================================================================
-	// 2. RENDER EDITABLE CHROME (ONLY ON index.html — NEVER ON thu-vien.html)
+	// 2. RENDER EDITABLE CHROME (ONLY IN ADMIN MODE)
 	// =========================================================================
 	function buildCategoryOptions(selected = "fleet") {
 		return Object.entries(CATEGORY_MAP)
@@ -1054,7 +1124,7 @@
 	}
 
 	// =========================================================================
-	// 3. SHARED UTILITIES
+	// 3. SHARED UTILITIES & R2 PUBLIC URL RESOLUTION
 	// =========================================================================
 	function showToast(message, type = "info", duration = 3600) {
 		const el = document.getElementById("bkFloatToast");
@@ -1083,6 +1153,54 @@
 			return;
 		}
 		callback();
+	}
+
+	function resolvePublicMediaUrl(url, s3Key) {
+		const cleanKey = String(s3Key || "").replace(/^\/+/, "");
+		const cleanUrl = String(url || "").trim();
+		if (
+			MEDIA_BASE_URL &&
+			cleanKey &&
+			(!cleanUrl || cleanUrl.includes("X-Amz-Signature"))
+		) {
+			return `${MEDIA_BASE_URL}/${cleanKey}`;
+		}
+		return cleanUrl;
+	}
+
+	function normalizeManifestPayload(raw) {
+		if (!raw || typeof raw !== "object") return null;
+
+		// Supports both Flask API response ({ settings, items, featured })
+		// and raw R2 gallery-layout.json ({ pages: { index: { settings, items } }, featured })
+		const canonicalPage =
+			raw.pages && raw.pages.index
+				? raw.pages.index
+				: { settings: raw.settings, items: raw.items };
+
+		const settings = canonicalPage.settings || null;
+		const items = Array.isArray(canonicalPage.items)
+			? canonicalPage.items.map((it) =>
+					Object.assign({}, it, {
+						src: resolvePublicMediaUrl(it.src, it.s3Key),
+					}),
+				)
+			: [];
+
+		const featured =
+			Array.isArray(raw.featured) && raw.featured.length === 4
+				? raw.featured.map((sl) => {
+						const copied = Object.assign({}, sl);
+						if (copied.type === "video") {
+							copied.videoSrc = resolvePublicMediaUrl(copied.videoSrc, copied.s3Key);
+						} else {
+							copied.src = resolvePublicMediaUrl(copied.src, copied.s3Key);
+						}
+						return copied;
+					})
+				: null;
+
+		return { settings, items, featured };
 	}
 
 	function applyLayoutSettings(settings) {
@@ -1132,7 +1250,7 @@
 	}
 
 	// =========================================================================
-	// 4. FEATURED SHOWCASE (1 VIDEO + 3 IMAGES ON index.html & VIDEO SYNC ON thu-vien.html)
+	// 4. FEATURED SHOWCASE (ADMIN UPLOAD + END-USER READ-ONLY VIEW)
 	// =========================================================================
 	function renderArchiveVideoSection() {
 		const archiveCard = document.getElementById("archiveVideoCard");
@@ -1158,9 +1276,17 @@
 			archiveCard.innerHTML = `
 				<div class="bk-video-empty-card">
 					<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-					<h3 style="font-size:1.1rem; font-weight:800; color:#ffffff;">Chưa có video thực tế nào được tải lên</h3>
-					<p>Video tiêu biểu khi được tải lên tại Trang chủ sẽ tự động hiển thị đồng bộ tại đây.</p>
-					<a href="index.html#doi-tau" class="btn btn--outline-white" style="margin-top:8px;">Về Trang chủ để tải video</a>
+					<h3 style="font-size:1.1rem; font-weight:800; color:#ffffff;">Video thực tế đang được cập nhật</h3>
+					<p>${
+						IS_ADMIN_HOST
+							? "Video tiêu biểu khi được tải lên tại Trang chủ sẽ tự động hiển thị đồng bộ tại đây."
+							: "Các thước phim hoạt động thực tế của đội tàu và cảng biển Bình Khương sẽ sớm được đăng tải."
+					}</p>
+					${
+						IS_ADMIN_HOST
+							? `<a href="index.html#doi-tau" class="btn btn--outline-white" style="margin-top:8px;">Về Trang chủ để tải video</a>`
+							: ""
+					}
 				</div>
 			`;
 		}
@@ -1178,15 +1304,45 @@
 			return;
 		}
 
-		// Update playlist summary text
-		const summaryEl = document.querySelector("[data-playlist-summary]");
-		if (summaryEl) {
-			summaryEl.textContent = "1 Video & 3 hình ảnh tiêu biểu";
+		// In read-only mode, auto-select the first slot that actually has uploaded media
+		if (IS_READONLY && !slotHasMedia(state.featuredSlots[state.activeFeaturedIndex])) {
+			const firstFilledIdx = state.featuredSlots.findIndex(slotHasMedia);
+			if (firstFilledIdx !== -1) {
+				state.activeFeaturedIndex = firstFilledIdx;
+			}
 		}
 
-		// Render 4 thumbnail buttons (Slot 0 = Video, Slots 1-3 = Images)
+		const summaryEl = document.querySelector("[data-playlist-summary]");
+		if (summaryEl) {
+			if (IS_READONLY) {
+				const filledVideos = state.featuredSlots.filter(
+					(s) => s.type === "video" && slotHasMedia(s),
+				).length;
+				const filledImgs = state.featuredSlots.filter(
+					(s) => s.type !== "video" && slotHasMedia(s),
+				).length;
+				if (filledVideos > 0 && filledImgs > 0) {
+					summaryEl.textContent = `${filledVideos} Video & ${filledImgs} hình ảnh tiêu biểu`;
+				} else if (filledVideos > 0) {
+					summaryEl.textContent = `${filledVideos} Video thực tế`;
+				} else if (filledImgs > 0) {
+					summaryEl.textContent = `${filledImgs} hình ảnh tiêu biểu`;
+				} else {
+					summaryEl.textContent = "Đang cập nhật tư liệu";
+				}
+			} else {
+				summaryEl.textContent = "1 Video & 3 hình ảnh tiêu biểu";
+			}
+		}
+
+		// Render thumbnails
 		featuredThumbs.innerHTML = "";
 		state.featuredSlots.forEach((slot, idx) => {
+			const filled = slotHasMedia(slot);
+
+			// In End-user read-only mode, hide empty upload slots completely
+			if (IS_READONLY && !filled) return;
+
 			const btn = document.createElement("button");
 			btn.type = "button";
 			btn.className = "playlist-thumb";
@@ -1195,15 +1351,15 @@
 				btn.classList.add("is-active");
 			}
 
-			const filled = slotHasMedia(slot);
-			const isUploadingThis = state.featuredUploadingSlot === idx;
+			const isUploadingThis = !IS_READONLY && state.featuredUploadingSlot === idx;
 
 			if (isUploadingThis) {
 				btn.classList.add("is-empty-thumb");
 				btn.innerHTML = `<span class="bk-spinner" style="width:18px;height:18px;border-width:2px;"></span>`;
 			} else if (!filled) {
 				btn.classList.add("is-empty-thumb");
-				btn.title = idx === 0 ? "Nhấn để tải Video tiêu biểu" : `Nhấn để tải Ảnh tiêu biểu #${idx}`;
+				btn.title =
+					idx === 0 ? "Nhấn để tải Video tiêu biểu" : `Nhấn để tải Ảnh tiêu biểu #${idx}`;
 				btn.innerHTML = `
 					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 					<span>${idx === 0 ? "Video" : `Ảnh ${idx}`}</span>
@@ -1224,12 +1380,15 @@
 			featuredThumbs.appendChild(btn);
 		});
 
-		// Render main #featuredStage for active slot
-		const activeSlot = state.featuredSlots[state.activeFeaturedIndex] || state.featuredSlots[0];
+		// Render main #featuredStage
+		const activeSlot =
+			state.featuredSlots[state.activeFeaturedIndex] || state.featuredSlots[0];
 		const activeFilled = slotHasMedia(activeSlot);
-		const isUploadingActive = state.featuredUploadingSlot === state.activeFeaturedIndex;
+		const isUploadingActive =
+			!IS_READONLY && state.featuredUploadingSlot === state.activeFeaturedIndex;
 
 		featuredStage.classList.toggle("is-empty-slot", !activeFilled);
+		featuredStage.classList.toggle("is-readonly-empty", IS_READONLY && !activeFilled);
 
 		if (isUploadingActive) {
 			featuredStage.innerHTML = `
@@ -1243,6 +1402,19 @@
 		}
 
 		if (!activeFilled) {
+			if (IS_READONLY) {
+				featuredStage.innerHTML = `
+					<div class="bk-featured-empty">
+						<span class="bk-featured-empty__icon" aria-hidden="true">
+							<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+						</span>
+						<div class="bk-featured-empty__title">Tư liệu thực tế đang được cập nhật</div>
+						<div class="bk-featured-empty__hint">Hình ảnh và video hoạt động mới nhất của đội tàu, đội xe Bình Khương sẽ sớm xuất hiện tại đây.</div>
+					</div>
+				`;
+				return;
+			}
+
 			const isVid = activeSlot.type === "video";
 			featuredStage.innerHTML = `
 				<div class="bk-featured-empty">
@@ -1278,15 +1450,19 @@
 				? `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`
 				: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`;
 
+		const topRightControl = IS_READONLY
+			? `<span class="media-pill">${activeSlot.type === "video" ? "Nhấn để phát Video" : "Nhấn để phóng to"}</span>`
+			: `<button type="button" class="bk-featured-edit-btn" id="bkFeaturedEditBtn" title="Thay file, sửa thông tin hoặc xoá">
+					<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+					Sửa
+				</button>`;
+
 		featuredStage.innerHTML = `
 			${mediaMarkup}
 			<div class="showcase-stage__overlay">
 				<div class="showcase-stage__top">
 					<span class="media-pill">${activeSlot.tag || (activeSlot.type === "video" ? "Video tiêu biểu" : "Ảnh tiêu biểu")}</span>
-					<button type="button" class="bk-featured-edit-btn" id="bkFeaturedEditBtn" title="Thay file, sửa thông tin hoặc xoá">
-						<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-						Sửa
-					</button>
+					${topRightControl}
 				</div>
 				<div class="showcase-stage__bottom">
 					<div>
@@ -1363,7 +1539,6 @@
 					: `Đã tải lên Hình ảnh tiêu biểu #${slotIndex} thành công.`,
 				"success",
 			);
-			// If featured edit modal is open for this slot, refresh its preview
 			if (state.editingFeaturedSlotIndex === slotIndex) {
 				openFeaturedEditModal(slotIndex);
 			}
@@ -1394,7 +1569,8 @@
 					if (res.status === 401) {
 						state.adminToken = "";
 						sessionStorage.removeItem(STORAGE_TOKEN_KEY);
-						state.pendingAuthAction = () => saveFeaturedSlotMeta(slotIndex, tag, title, caption);
+						state.pendingAuthAction = () =>
+							saveFeaturedSlotMeta(slotIndex, tag, title, caption);
 						openAuthModal();
 						return;
 					}
@@ -1559,7 +1735,8 @@
 
 		const catSpan = document.createElement("span");
 		catSpan.className = "gallery-item__cat";
-		catSpan.textContent = item.categoryLabel || CATEGORY_MAP[item.category] || "Đội tàu";
+		catSpan.textContent =
+			item.categoryLabel || CATEGORY_MAP[item.category] || "Đội tàu";
 
 		const titleSpan = document.createElement("span");
 		titleSpan.className = "gallery-item__title";
@@ -1611,7 +1788,7 @@
 
 		const uploadedItems = getUploadedItemEls();
 
-		// READ-ONLY MODE (thu-vien.html): Display uploaded images only, never render upload cards
+		// READ-ONLY MODE (Public domain end-users OR thu-vien.html)
 		if (IS_READONLY) {
 			const matchingCount = uploadedItems.filter(
 				(el) =>
@@ -1624,21 +1801,31 @@
 				emptyBox.className = "bk-all-empty";
 				const catName =
 					state.currentFilter === "all"
-						? "Thư viện"
+						? "Thư viện hình ảnh"
 						: `Danh mục ${CATEGORY_SHORT_LABELS[state.currentFilter] || ""}`;
-				emptyBox.innerHTML = `
-					<div class="bk-all-empty__title">${catName} hiện chưa có hình ảnh nào</div>
-					<p class="bk-all-empty__desc">
-						Các hình ảnh sau khi được tải lên tại Trang chủ sẽ tự động hiển thị đồng bộ tại trang Thư viện này.
-					</p>
-					<a href="index.html#doi-tau" class="btn btn--primary bk-btn-sm">Đi tới Trang chủ để tải ảnh</a>
-				`;
+
+				if (IS_ADMIN_HOST && PAGE_NAME === "thu-vien") {
+					emptyBox.innerHTML = `
+						<div class="bk-all-empty__title">${catName} hiện chưa có hình ảnh nào</div>
+						<p class="bk-all-empty__desc">
+							Các hình ảnh sau khi được tải lên tại Trang chủ sẽ tự động hiển thị đồng bộ tại trang Thư viện này.
+						</p>
+						<a href="index.html#doi-tau" class="btn btn--primary bk-btn-sm">Đi tới Trang chủ để tải ảnh</a>
+					`;
+				} else {
+					emptyBox.innerHTML = `
+						<div class="bk-all-empty__title">${catName} đang được cập nhật</div>
+						<p class="bk-all-empty__desc" style="margin-bottom:0;">
+							Hình ảnh thực tế hoạt động của đội tàu, đội xe và cảng biển Công ty TNHH Bình Khương sẽ sớm được đăng tải tại mục này.
+						</p>
+					`;
+				}
 				galleryGrid.appendChild(emptyBox);
 			}
 			return;
 		}
 
-		// EDITABLE MODE (index.html)
+		// EDITABLE ADMIN MODE (index.html on admin host)
 		if (state.currentFilter === "all") {
 			if (uploadedItems.length === 0) {
 				const emptyBox = document.createElement("div");
@@ -1706,10 +1893,71 @@
 		}
 	}
 
+	function applyNormalizedData(normalized) {
+		if (!normalized) return;
+		if (normalized.featured) {
+			state.featuredSlots = normalized.featured;
+		}
+		if (normalized.settings) {
+			applyLayoutSettings(normalized.settings);
+		}
+		if (Array.isArray(normalized.items)) {
+			renderItemsIntoGrid(normalized.items);
+		} else {
+			syncInlineSlotsAndEmptyState();
+		}
+		renderFeaturedShowcase();
+	}
+
 	// =========================================================================
-	// 6. BACKEND API OPERATIONS
+	// 6. DATA LOADING: DIRECT R2 MANIFEST (END-USER) vs FLASK API (ADMIN)
 	// =========================================================================
+	async function fetchDirectR2Manifest() {
+		if (!MANIFEST_URL) return false;
+		try {
+			const sep = MANIFEST_URL.includes("?") ? "&" : "?";
+			const res = await fetch(`${MANIFEST_URL}${sep}t=${Date.now()}`, {
+				cache: "no-store",
+			});
+			if (!res.ok) return false;
+			const raw = await res.json();
+			const normalized = normalizeManifestPayload(raw);
+			if (!normalized) return false;
+			applyNormalizedData(normalized);
+			return true;
+		} catch (err) {
+			return false;
+		}
+	}
+
 	async function fetchBackendConfigAndGallery() {
+		// End-user public domain: fetch gallery-layout.json directly from Cloudflare R2 (no Flask backend required!)
+		if (!IS_ADMIN_HOST) {
+			const loadedFromR2 = await fetchDirectR2Manifest();
+			if (loadedFromR2) return;
+
+			// Fallback to /api/gallery if site happens to be served by Flask on a custom domain
+			try {
+				const galRes = await fetch(
+					`${API_BASE}/api/gallery?page=${encodeURIComponent(PAGE_NAME)}`,
+					{ cache: "no-store" },
+				);
+				if (galRes.ok) {
+					const galData = await galRes.json();
+					if (galData.ok) {
+						applyNormalizedData(normalizeManifestPayload(galData));
+						return;
+					}
+				}
+			} catch (e) {}
+
+			loadLocalFallbackIfPresent();
+			renderFeaturedShowcase();
+			syncInlineSlotsAndEmptyState();
+			return;
+		}
+
+		// Admin host (admin.tenmien.vn / localhost): talk to Flask backend API
 		try {
 			const cfgRes = await fetch(`${API_BASE}/api/gallery/config`, {
 				cache: "no-store",
@@ -1740,26 +1988,17 @@
 				return;
 			}
 			const galData = await galRes.json();
-
 			if (galData.ok) {
-				if (Array.isArray(galData.featured) && galData.featured.length === 4) {
-					state.featuredSlots = galData.featured;
-				}
-				if (galData.settings) {
-					applyLayoutSettings(galData.settings);
-				}
-				if (Array.isArray(galData.items)) {
-					renderItemsIntoGrid(galData.items);
-				} else {
-					syncInlineSlotsAndEmptyState();
-				}
-				renderFeaturedShowcase();
+				applyNormalizedData(normalizeManifestPayload(galData));
 			}
 		} catch (err) {
 			state.serverOnline = false;
-			loadLocalFallbackIfPresent();
-			renderFeaturedShowcase();
-			syncInlineSlotsAndEmptyState();
+			const loadedFromR2 = await fetchDirectR2Manifest();
+			if (!loadedFromR2) {
+				loadLocalFallbackIfPresent();
+				renderFeaturedShowcase();
+				syncInlineSlotsAndEmptyState();
+			}
 		}
 	}
 
@@ -1768,13 +2007,7 @@
 			const raw = localStorage.getItem(LOCAL_FALLBACK_KEY);
 			if (!raw) return;
 			const saved = JSON.parse(raw);
-			if (Array.isArray(saved.featured) && saved.featured.length === 4) {
-				state.featuredSlots = saved.featured;
-			}
-			if (saved.settings) applyLayoutSettings(saved.settings);
-			if (Array.isArray(saved.items)) {
-				renderItemsIntoGrid(saved.items);
-			}
+			applyNormalizedData(normalizeManifestPayload(saved));
 		} catch (e) {}
 	}
 
@@ -2079,20 +2312,16 @@
 	}
 
 	function bindEvents() {
-		// Always sync empty states when filter buttons are clicked (both index & thu-vien)
+		// 1) Always sync empty states when filter buttons are clicked (both Admin & End-user)
 		document.querySelectorAll(".filter-btn").forEach((btn) => {
 			btn.addEventListener("click", () => {
 				window.requestAnimationFrame(syncInlineSlotsAndEmptyState);
 			});
 		});
 
-		if (IS_READONLY) return;
-
-		// ---- A. Featured Showcase Events (1 Video + 3 Images) ----
+		// 2) Featured Showcase view interactions (works in BOTH Admin & End-user modes!)
 		const featuredStage = document.getElementById("featuredStage");
 		const featuredThumbs = document.getElementById("featuredThumbs");
-		const featuredVideoInput = document.getElementById("bkFeaturedVideoInput");
-		const featuredImageInput = document.getElementById("bkFeaturedImageInput");
 
 		if (featuredThumbs) {
 			featuredThumbs.addEventListener("click", (e) => {
@@ -2104,12 +2333,63 @@
 				state.activeFeaturedIndex = idx;
 				renderFeaturedShowcase();
 
-				if (!slotHasMedia(state.featuredSlots[idx])) {
+				if (!IS_READONLY && !slotHasMedia(state.featuredSlots[idx])) {
 					triggerFeaturedUploadPicker(idx);
 				}
 			});
+		}
 
-			// Drag & drop directly onto a featured thumbnail
+		if (featuredStage) {
+			featuredStage.addEventListener("click", (e) => {
+				const editBtn = e.target.closest("#bkFeaturedEditBtn");
+				if (editBtn && !IS_READONLY) {
+					e.preventDefault();
+					e.stopPropagation();
+					runWithAuth(() => openFeaturedEditModal(state.activeFeaturedIndex));
+					return;
+				}
+
+				const activeSlot = state.featuredSlots[state.activeFeaturedIndex];
+				if (!slotHasMedia(activeSlot)) {
+					if (!IS_READONLY) {
+						triggerFeaturedUploadPicker(state.activeFeaturedIndex);
+					}
+					return;
+				}
+
+				if (typeof window.BKOpenLightbox === "function") {
+					const filledItems = state.featuredSlots
+						.filter(slotHasMedia)
+						.map((sl) => ({
+							slot: sl.slot,
+							type: sl.type,
+							videoSrc: sl.videoSrc || "",
+							src: sl.src || "",
+							title: sl.title || "",
+						}));
+					const startIdx = filledItems.findIndex(
+						(x) => x.slot === activeSlot.slot,
+					);
+					window.BKOpenLightbox(filledItems, Math.max(startIdx, 0));
+				}
+			});
+
+			featuredStage.addEventListener("keydown", (e) => {
+				if (e.key === "Enter" || e.key === " ") {
+					e.preventDefault();
+					featuredStage.click();
+				}
+			});
+		}
+
+		// Stop here for End-user / Read-only mode
+		if (IS_READONLY) return;
+
+		// 3) Admin-only Featured Showcase upload & edit events
+		const featuredVideoInput = document.getElementById("bkFeaturedVideoInput");
+		const featuredImageInput = document.getElementById("bkFeaturedImageInput");
+
+		if (featuredThumbs) {
 			featuredThumbs.addEventListener("dragover", (e) => {
 				const btn = e.target.closest(".playlist-thumb");
 				if (!btn) return;
@@ -2134,46 +2414,6 @@
 		}
 
 		if (featuredStage) {
-			featuredStage.addEventListener("click", (e) => {
-				const editBtn = e.target.closest("#bkFeaturedEditBtn");
-				if (editBtn) {
-					e.preventDefault();
-					e.stopPropagation();
-					runWithAuth(() => openFeaturedEditModal(state.activeFeaturedIndex));
-					return;
-				}
-
-				const activeSlot = state.featuredSlots[state.activeFeaturedIndex];
-				if (!slotHasMedia(activeSlot)) {
-					triggerFeaturedUploadPicker(state.activeFeaturedIndex);
-					return;
-				}
-
-				// Open filled featured slots in existing Lightbox
-				if (typeof window.BKOpenLightbox === "function") {
-					const filledItems = state.featuredSlots
-						.filter(slotHasMedia)
-						.map((sl) => ({
-							slot: sl.slot,
-							type: sl.type,
-							videoSrc: sl.videoSrc || "",
-							src: sl.src || "",
-							title: sl.title || "",
-						}));
-					const startIdx = filledItems.findIndex(
-						(x) => x.slot === activeSlot.slot,
-					);
-					window.BKOpenLightbox(filledItems, Math.max(startIdx, 0));
-				}
-			});
-
-			featuredStage.addEventListener("keydown", (e) => {
-				if (e.key === "Enter" || e.key === " ") {
-					e.preventDefault();
-					featuredStage.click();
-				}
-			});
-
 			featuredStage.addEventListener("dragover", (e) => {
 				e.preventDefault();
 				featuredStage.classList.add("is-dragover");
@@ -2212,7 +2452,6 @@
 			});
 		}
 
-		// Featured Edit Modal bindings
 		document.getElementById("bkFeaturedReplaceBtn").addEventListener("click", () => {
 			if (state.editingFeaturedSlotIndex === null) return;
 			triggerFeaturedUploadPicker(state.editingFeaturedSlotIndex);
@@ -2239,7 +2478,7 @@
 			await saveFeaturedSlotMeta(idx, tag, title, caption);
 		});
 
-		// ---- B. Main Gallery Events ----
+		// 4) Admin-only Main Gallery upload, edit & layout events
 		const slotFileInput = document.getElementById("bkSlotFileInput");
 		const replaceFileInput = document.getElementById("bkReplaceFileInput");
 
@@ -2363,7 +2602,6 @@
 				.forEach((el) => el.classList.remove("is-drop-target"));
 		});
 
-		// Compact Layout Panel controls
 		const layoutToggleBtn = document.getElementById("bkLayoutToggleBtn");
 		const layoutPanel = document.getElementById("bkLayoutPanel");
 		if (layoutToggleBtn && layoutPanel) {
@@ -2416,7 +2654,6 @@
 			persistLayout(false);
 		});
 
-		// Edit Card Modal controls
 		document.getElementById("bkReplaceImageBtn").addEventListener("click", () => {
 			if (!state.editingItemEl) return;
 			replaceFileInput.value = "";
@@ -2493,7 +2730,6 @@
 			await persistLayout(false);
 		});
 
-		// Auth Modal controls
 		document.getElementById("bkAuthCancel").addEventListener("click", closeAuthModal);
 		document.getElementById("bkAuthModal").addEventListener("click", (e) => {
 			if (e.target.id === "bkAuthModal") closeAuthModal();
